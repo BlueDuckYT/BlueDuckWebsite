@@ -24,10 +24,9 @@ window.SITE = {
     // Hand-picked videos for the "Recommended" row. Use the ID from the video URL
     // (youtube.com/watch?v=THIS_PART). Title/blurb are optional overrides.
     // Leave empty to show your 4 most-viewed long-form videos.
-    // Your current subscriber count, e.g. 52000. Shown at the top of the page and in
-    // the media kit. The daily sync replaces it with the live number once it has a
-    // YouTube API key. Leave null to show subscribers gained in the last 12 months.
-    subscribers: null, // TODO
+    // Subscriber count, shown at the top of the page and in the media kit. Only a
+    // fallback: the daily sync reads the live number off your channel page.
+    subscribers: 10900,
     recommended: [
       // { id: "dQw4w9WgXcQ", title: "My favourite video", blurb: "Why it's worth a watch." },
     ],
