@@ -424,10 +424,10 @@
     if (!box) return;
     const sm = state.summary, live = state.live;
     const tiles = [];
-    if (live?.subscribers) tiles.push(["Subscribers", fmtNum(live.subscribers), "Lifetime"]);
+    if (subscriberCount()) tiles.push(["Subscribers", fmtNum(subscriberCount()), "Current"]);
     if (sm) {
       tiles.push(["Views", fmtNum(sm.views), "Last 12 months"]);
-      if (!live?.subscribers) tiles.push(["Subscribers gained", "+" + fmtNum(sm.subscribersGained), "Last 12 months"]);
+      if (!subscriberCount()) tiles.push(["Subscribers gained", "+" + fmtNum(sm.subscribersGained), "Last 12 months"]);
       tiles.push(["Watch time", fmtNum(sm.watchHours) + " hrs", "Last 12 months"]);
     }
     tiles.push(["Mod downloads", state.modDownloads ? fmtNum(state.modDownloads) : "—", "All mods, all time"]);
@@ -435,7 +435,7 @@
       tiles.push(["Impressions", fmtNum(sm.impressions), "Thumbnail views, 12 mo"]);
       tiles.push(["Click-through", `${sm.ctr}%`, "Thumbnail CTR, 12 mo"]);
       tiles.push(["Avg. view duration", fmtDur(sm.avgViewDuration), "Across all content"]);
-      if (live?.subscribers) tiles.push(["Subscribers gained", "+" + fmtNum(sm.subscribersGained), "Last 12 months"]);
+      if (subscriberCount()) tiles.push(["Subscribers gained", "+" + fmtNum(sm.subscribersGained), "Last 12 months"]);
       tiles.push(["Uploads", `${sm.uploads}`, `${sm.longUploads} videos · ${sm.shortUploads} Shorts, 12 mo`]);
     }
     box.replaceChildren(...tiles.slice(0, 8).map(([label, value, note]) =>
@@ -443,6 +443,8 @@
   }
 
   /* ───────────────────────── hero readout ───────────────────────── */
+  const subscriberCount = () => state.live?.subscribers || S.youtube?.subscribers || null;
+
   function renderReadout() {
     const sm = state.summary, live = state.live;
     const set = (key, label, value) => {
@@ -451,8 +453,14 @@
       dd.textContent = value;
       dd.previousElementSibling.textContent = label;
     };
-    if (live?.subscribers) set("subscribers", "Subscribers", fmtNum(live.subscribers));
+    const subs = subscriberCount();
+    if (subs) set("subscribers", "Subscribers", fmtNum(subs));
     else if (sm) set("subscribers", "New subs · 12 mo", "+" + fmtNum(sm.subscribersGained));
+
+    // Hero tag beside the duck
+    const tag = $("[data-subs-tag]");
+    if (subs) tag.textContent = fmtNum(subs);
+    else if (sm) { $("[data-subs-label]").textContent = "NEW SUBS"; tag.textContent = "+" + fmtNum(sm.subscribersGained); }
     if (live?.views) set("views", "Channel views", fmtNum(live.views));
     else if (sm) set("views", "Views · 12 mo", fmtNum(sm.views));
   }
