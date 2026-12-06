@@ -4,3 +4,6 @@ analytics/
 Content_*/
 .DS_Store
 node_modules/
+
+# Local preview screenshots
+preview.png
