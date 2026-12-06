@@ -1,0 +1,6 @@
+# Raw YouTube Studio exports include revenue. Keep them out of git.
+analytics/
+*.zip
+Content_*/
+.DS_Store
+node_modules/

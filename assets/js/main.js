@@ -1,0 +1,497 @@
+/* Blue Duck — site script. No framework, no build step. */
+(() => {
+  "use strict";
+
+  const S = window.SITE || {};
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+
+  /** Tiny element builder: el("a.btn", { href }, "text", child) */
+  function el(tag, attrs = {}, ...kids) {
+    const [name, ...classes] = tag.split(".");
+    const node = document.createElement(name || "div");
+    if (classes.length) node.className = classes.join(" ");
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "html") node.innerHTML = v;
+      else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+      else if (k === "style" && typeof v === "object") Object.assign(node.style, v);
+      else node.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) node.append(kid);
+    return node;
+  }
+
+  const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+  const fmtNum = (n) => (n == null || isNaN(n) ? "—" : compact.format(n));
+  const fmtDate = (iso) =>
+    iso ? new Date(iso + (iso.length === 10 ? "T00:00:00" : "")).toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" }) : "";
+  const fmtDur = (s) => (s == null ? "" : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`);
+  const thumb = (id, q = "hqdefault") => `https://i.ytimg.com/vi/${id}/${q}.jpg`;
+  const watchUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
+  const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/></svg>',
+  };
+
+  function toast(msg) {
+    const t = $("[data-toast]");
+    t.textContent = msg;
+    t.classList.add("is-on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove("is-on"), 2200);
+  }
+  async function copy(text, label = text) {
+    try { await navigator.clipboard.writeText(text); toast(`Copied ${label}`); }
+    catch { toast(text); }
+  }
+  async function loadJSON(url) {
+    try { const r = await fetch(url, { cache: "no-cache" }); return r.ok ? await r.json() : null; }
+    catch { return null; }
+  }
+
+  /* ───────────────────────── data ───────────────────────── */
+  const state = { videos: [], summary: null, live: null, modDownloads: null };
+
+  function mergeVideos(exported = [], synced = []) {
+    const byId = new Map(exported.map((v) => [v.id, v]));
+    for (const v of synced) byId.set(v.id, { ...byId.get(v.id), ...v });
+    return [...byId.values()].sort((a, b) => (b.published || "").localeCompare(a.published || ""));
+  }
+
+  /* ───────────────────────── static bits ───────────────────────── */
+  function bindText() {
+    $$("[data-bind]").forEach((n) => { const v = get(S, n.dataset.bind); if (v) n.textContent = v; });
+    $$("[data-href]").forEach((n) => {
+      const v = get(S, n.dataset.href);
+      if (v) { n.href = v; n.target = "_blank"; n.rel = "noopener"; } else n.classList.add("is-disabled");
+    });
+    $("[data-year]").textContent = new Date().getFullYear();
+    const h = new Date().getHours();
+    $("[data-greeting]").textContent = h < 5 ? "Up late" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+  }
+
+  function buildTicks() {
+    const g = $(".reactor__rings .ticks");
+    const ns = "http://www.w3.org/2000/svg";
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2, long = i % 6 === 0;
+      const r1 = 124, r2 = long ? 136 : 130;
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", 200 + Math.cos(a) * r1); line.setAttribute("y1", 200 + Math.sin(a) * r1);
+      line.setAttribute("x2", 200 + Math.cos(a) * r2); line.setAttribute("y2", 200 + Math.sin(a) * r2);
+      line.setAttribute("stroke-width", long ? 2 : 1);
+      g.append(line);
+    }
+  }
+
+  function nav() {
+    const bar = $(".nav"), btn = $(".nav__toggle");
+    btn.addEventListener("click", () => {
+      const open = bar.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open);
+    });
+    $$(".nav__links a").forEach((a) => a.addEventListener("click", () => { bar.classList.remove("is-open"); btn.setAttribute("aria-expanded", false); }));
+
+    const links = new Map($$(".nav__links a").map((a) => [a.getAttribute("href").slice(1), a]));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.remove("is-active"));
+        links.get(e.target.id)?.classList.add("is-active");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    $$("main section[id]").forEach((s) => io.observe(s));
+  }
+
+  function reveal() {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    $$(".section__head, .panel, .vcard, .social, .stat").forEach((n) => { n.classList.add("reveal"); io.observe(n); });
+  }
+
+  /* ───────────────────────── videos ───────────────────────── */
+  /** Lightweight player: shows the thumbnail until clicked, then loads the real embed. */
+  function facade(id, title) {
+    const img = el("img", { src: thumb(id, "maxresdefault"), alt: "", loading: "lazy", style: { width: "100%", height: "100%", objectFit: "cover" } });
+    img.addEventListener("load", () => { if (img.naturalWidth <= 120) img.src = thumb(id); }); // maxres missing → 120px placeholder
+    img.addEventListener("error", () => (img.src = thumb(id)), { once: true });
+    const btn = el("button.facade", { "aria-label": `Play: ${title || "video"}` }, img, el("span.facade__play", { html: ICON.play.replace('aria-hidden="true"', "") }));
+    btn.addEventListener("click", () => {
+      btn.replaceWith(el("iframe", {
+        src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`,
+        title: title || "YouTube video",
+        allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+        allowfullscreen: true,
+      }));
+    });
+    return btn;
+  }
+
+  function noSignal(msg) {
+    return el("div.no-signal", {}, el("strong", {}, "NO SIGNAL"), el("span", { html: msg }));
+  }
+
+  function renderLatest() {
+    const box = $("[data-latest-player]");
+    const latestLong = state.videos.find((v) => !v.short);
+    const latestShort = state.videos.find((v) => v.short);
+    if (!latestLong && !latestShort) {
+      box.append(noSignal("No videos loaded yet. Run <code>scripts/import-youtube-export.mjs</code> on a YouTube Studio export."));
+      return;
+    }
+
+    const show = (v) => {
+      box.replaceChildren(facade(v.id, v.title));
+      $("[data-latest-title]").replaceChildren(
+        el("a", { href: watchUrl(v.id), target: "_blank", rel: "noopener", style: { textDecoration: "none" } }, v.title)
+      );
+      $("[data-latest-date]").textContent = [fmtDate(v.published), v.views != null && `${fmtNum(v.views)} views`].filter(Boolean).join(" · ");
+    };
+
+    if (latestLong && latestShort) {
+      const tabs = el("div.tabs", { role: "tablist" });
+      [["Video", latestLong], ["Short", latestShort]].forEach(([label, v], i) => {
+        const t = el("button.tab", { role: "tab", "aria-selected": i === 0 }, label);
+        t.addEventListener("click", () => {
+          $$(".tab", tabs).forEach((x) => x.setAttribute("aria-selected", x === t));
+          show(v);
+        });
+        tabs.append(t);
+      });
+      $(".latest .panel__bar").insertBefore(tabs, $("[data-latest-date]"));
+    }
+    show(latestLong || latestShort);
+  }
+
+  function videoCard(v) {
+    return el("a.vcard", { href: watchUrl(v.id), target: "_blank", rel: "noopener" },
+      el("div.vcard__thumb", { style: { backgroundImage: `url(${thumb(v.id, "mqdefault")})` } },
+        v.duration ? el("span.vcard__dur.mono", {}, fmtDur(v.duration)) : null),
+      el("div.vcard__body", {},
+        el("h4", {}, v.title || "Watch on YouTube"),
+        el("p", {}, v.blurb || [v.views != null && `${fmtNum(v.views)} views`, fmtDate(v.published)].filter(Boolean).join(" · "))
+      )
+    );
+  }
+
+  function renderRecommended() {
+    const rail = $("[data-recommended]");
+    const byId = new Map(state.videos.map((v) => [v.id, v]));
+    let picks = (S.youtube?.recommended || []).map((r) => ({ ...byId.get(r.id), ...r }));
+    if (!picks.length) picks = [...state.videos].filter((v) => !v.short).sort((a, b) => b.views - a.views).slice(0, 4);
+    if (!picks.length) {
+      rail.append(el("p.empty", { html: "Add video IDs to <code>youtube.recommended</code> in <code>data/config.js</code>." }));
+      return;
+    }
+    picks.forEach((v) => rail.append(videoCard(v)));
+  }
+
+  function renderRoulette() {
+    const reel = $("[data-roulette-reel]");
+    const spinBtn = $("[data-roulette-spin]");
+    const result = $("[data-roulette-result]");
+    let pool = "all";
+
+    const poolVideos = () => state.videos.filter((v) => pool === "all" || (pool === "short" ? v.short : !v.short));
+    const updateCount = () => ($("[data-roulette-count]").textContent = `${poolVideos().length} in the pool`);
+
+    // filter chips
+    const chips = el("div.tabs.roulette__pool", { role: "radiogroup", "aria-label": "Roulette pool" });
+    [["all", "Everything"], ["long", "Videos"], ["short", "Shorts"]].forEach(([key, label]) => {
+      const c = el("button.tab", { role: "radio", "aria-checked": key === pool }, label);
+      c.addEventListener("click", () => {
+        pool = key;
+        $$(".tab", chips).forEach((x) => x.setAttribute("aria-checked", x === c));
+        updateCount();
+        idle();
+      });
+      chips.append(c);
+    });
+    $(".roulette > p").after(chips);
+
+    const CHIP_W = 196, GAP = 10;
+    function idle() {
+      const vids = shuffle(poolVideos()).slice(0, 8);
+      reel.style.transition = "none";
+      reel.style.transform = "translateX(0)";
+      reel.replaceChildren(...(vids.length
+        ? vids.map((v) => el("div.chip", { style: { backgroundImage: `url(${thumb(v.id, "mqdefault")})` } }))
+        : [el("div.chip.chip--empty", {}, "NO VIDEOS")]));
+    }
+
+    spinBtn.addEventListener("click", () => {
+      const vids = poolVideos();
+      if (!vids.length) return toast("Nothing to spin yet");
+      const winner = vids[(Math.random() * vids.length) | 0];
+      const WIN_AT = 34;
+      const strip = Array.from({ length: WIN_AT + 4 }, (_, i) => (i === WIN_AT ? winner : vids[(Math.random() * vids.length) | 0]));
+      reel.style.transition = "none";
+      reel.style.transform = "translateX(0)";
+      reel.replaceChildren(...strip.map((v) => el("div.chip", { style: { backgroundImage: `url(${thumb(v.id, "mqdefault")})` } })));
+
+      const windowW = $("[data-roulette-window]").clientWidth;
+      const jitter = (Math.random() - 0.5) * CHIP_W * 0.6;
+      const target = GAP + WIN_AT * (CHIP_W + GAP) + CHIP_W / 2 - windowW / 2 + jitter;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      spinBtn.disabled = true;
+      result.hidden = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        reel.style.transition = reduce ? "none" : "transform 4.2s cubic-bezier(.12,.72,.12,1)";
+        reel.style.transform = `translateX(${-target}px)`;
+      }));
+      setTimeout(() => {
+        spinBtn.disabled = false;
+        spinBtn.lastChild.textContent = " Spin again";
+        result.replaceChildren(
+          el("div.player", {}, facade(winner.id, winner.title)),
+          el("h4", {}, winner.title),
+          el("p.mono.muted", {}, [fmtDate(winner.published), winner.views != null && `${fmtNum(winner.views)} views`, winner.short ? "Short" : fmtDur(winner.duration)].filter(Boolean).join(" · ")),
+          el("a.link-arrow", { href: watchUrl(winner.id), target: "_blank", rel: "noopener" }, "Open on YouTube")
+        );
+        result.hidden = false;
+      }, reduce ? 50 : 4300);
+    });
+
+    updateCount();
+    idle();
+  }
+
+  /* ───────────────────────── mods ───────────────────────── */
+  function renderMods() {
+    const wrap = $("[data-mods]");
+    const mods = S.mods || [];
+    const cards = new Map();
+
+    mods.forEach((m) => {
+      const icon = el("div.mod__icon", {}, m.name[0]);
+      const dl = el("p.mod__dl", {}, m.fallbackDownloads ? `${fmtNum(m.fallbackDownloads)} downloads` : "");
+      const links = el("div.mod__links", {},
+        m.modrinth && el("a.btn.btn--ghost", { href: `https://modrinth.com/mod/${m.modrinth}`, target: "_blank", rel: "noopener" }, "Modrinth"),
+        m.curseforge && el("a.btn.btn--ghost", { href: m.curseforge, target: "_blank", rel: "noopener" }, "CurseForge"),
+        m.video && el("a.btn.btn--ghost", { href: watchUrl(m.video), target: "_blank", rel: "noopener" }, "Watch the video")
+      );
+      const card = el(`article.panel.mod${m.featured ? ".mod--featured.panel--hud" : ""}`, {},
+        el("div.mod__top", {}, icon, el("div", {}, el("h3", {}, m.name), dl)),
+        el("p.mod__blurb", {}, m.blurb),
+        m.tags?.length ? el("div.tags", {}, m.tags.map((t) => el("span.tag", {}, t))) : null,
+        links
+      );
+      wrap.append(card);
+      if (m.modrinth) cards.set(m.modrinth, { m, icon, dl });
+    });
+
+    const modrinthProfile = (S.socials || []).find((s) => s.icon === "modrinth")?.url;
+    if (modrinthProfile) {
+      wrap.append(el("a.panel.mod.mod--more", { href: modrinthProfile, target: "_blank", rel: "noopener" },
+        el("span.hud-label", {}, "Full catalogue"),
+        el("h3", {}, "Everything else on Modrinth"),
+        el("span.link-arrow", {}, "Open profile")));
+    }
+
+    // Fallback total until live data arrives
+    const fallbackTotal = mods.reduce((n, m) => n + (m.fallbackDownloads || 0), 0);
+    setModTotal(fallbackTotal || null, true);
+
+    // Live numbers from Modrinth (its API allows browser requests).
+    const slugs = [...cards.keys()];
+    if (!slugs.length) return;
+    fetch(`https://api.modrinth.com/v2/projects?ids=${encodeURIComponent(JSON.stringify(slugs))}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((projects) => {
+        let total = 0;
+        const found = new Set();
+        for (const p of projects) {
+          const c = cards.get(p.slug) || cards.get(p.id);
+          if (!c) continue;
+          found.add(c.m.modrinth);
+          // Modrinth only counts Modrinth downloads; keep the larger number if a cross-platform figure was given.
+          const n = Math.max(p.downloads || 0, c.m.fallbackDownloads || 0);
+          total += n;
+          c.dl.textContent = `${fmtNum(n)} downloads`;
+          if (p.icon_url) c.icon.replaceWith(el("img.mod__icon", { src: p.icon_url, alt: "", loading: "lazy" }));
+        }
+        for (const [slug, c] of cards) if (!found.has(slug)) total += c.m.fallbackDownloads || 0;
+        if (total) setModTotal(total, false);
+      })
+      .catch(() => { /* keep fallbacks */ });
+  }
+
+  function setModTotal(n, approx) {
+    state.modDownloads = n;
+    const txt = n ? fmtNum(n) + (approx ? "+" : "") : "—";
+    $$('[data-stat="modDownloads"], [data-mod-total]').forEach((x) => (x.textContent = txt));
+    $$('[data-stat="modCount"]').forEach((x) => (x.textContent = (S.mods || []).length));
+    renderKitStats();
+  }
+
+  /* ───────────────────────── projects ───────────────────────── */
+  function renderProjects() {
+    const wrap = $("[data-projects]");
+    (S.projects || []).forEach((p) => {
+      const text = el("div.project__text", {},
+        p.status && el("span.project__badge", {}, p.status),
+        el("h3", {}, p.name),
+        el("p", {}, p.blurb),
+        el("div.project__links", {},
+          p.url ? el("a.btn.btn--primary", { href: p.url, target: "_blank", rel: "noopener" }, "Open project") : el("span.btn.btn--ghost", { "aria-disabled": "true" }, "Link coming soon"),
+          p.repo && el("a.btn.btn--ghost", { href: p.repo, target: "_blank", rel: "noopener" }, "Source")
+        )
+      );
+      const visual = p.featured
+        ? el("div.project__visual", { "aria-hidden": "true" }, el("span.wave"), el("span.wave"), el("span.wave"), el("div.tv"))
+        : null;
+      wrap.append(el(`article.panel.project${p.featured ? ".project--featured.panel--hud" : ""}`, {}, text, visual));
+    });
+    wrap.append(el("article.panel.project.project--next", {},
+      el("span.hud-label", {}, "Next up"),
+      el("p.muted", {}, "More experiments are on the bench. Follow along on Discord or the channel to see them first.")));
+  }
+
+  /* ───────────────────────── socials ───────────────────────── */
+  function socialIcon(slug, label) {
+    const box = el("span.social__icon");
+    if (!slug) { box.textContent = label[0]; return box; }
+    const img = el("img", { src: `https://cdn.simpleicons.org/${slug}/6fd8ff`, alt: "", width: 22, height: 22, loading: "lazy" });
+    img.addEventListener("error", () => { box.textContent = label[0]; }, { once: true });
+    box.append(img);
+    return box;
+  }
+
+  function renderSocials() {
+    const wrap = $("[data-socials]");
+    (S.socials || []).forEach((s) => {
+      const sub = s.url ? (s.handle || s.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : s.handle ? `${s.handle} · tap to copy` : "Coming soon";
+      const inner = [socialIcon(s.icon, s.label), el("span", {}, el("strong", {}, s.label), el("small", {}, sub))];
+      let card;
+      if (s.url) card = el("a.social", { href: s.url, target: "_blank", rel: "noopener" }, inner);
+      else if (s.handle) card = el("button.social", { onclick: () => copy(s.handle, `${s.label} username`) }, inner);
+      else card = el("div.social.is-soon", {}, inner);
+      wrap.append(card);
+    });
+  }
+
+  /* ───────────────────────── media kit ───────────────────────── */
+  function renderKit() {
+    $("[data-offers]").append(...(S.mediaKit?.offers || []).map((o) => el("li", {}, o)));
+
+    // Audience: hand-entered facts if given, otherwise a snapshot from the export.
+    const aud = $("[data-audience]");
+    let facts = S.mediaKit?.audience || [];
+    const sm = state.summary;
+    if (!facts.length && sm) {
+      $("[data-audience-wrap] h4").textContent = "Channel snapshot · 12 mo";
+      facts = [
+        { label: "Engaged views", value: fmtNum(sm.engagedViews) },
+        { label: "Best video", value: `${fmtNum(Math.max(...state.videos.map((v) => v.views || 0)))} views` },
+        { label: "Long-form / Shorts", value: `${sm.longUploads} / ${sm.shortUploads}` },
+        { label: "Avg. viewed", value: `${sm.avgPercentViewed?.toFixed(1)}%` },
+      ];
+    }
+    if (facts.length) aud.append(...facts.map((f) => el("div", {}, el("dt", {}, f.label), el("dd", {}, f.value))));
+    else $("[data-audience-wrap]").hidden = true;
+
+    const palette = [
+      ["Feather", "#6fd8ff"], ["Body", "#3f8cff"], ["Wing", "#2b4fa3"], ["Nebula", "#9d7bff"], ["Beak", "#f5c862"],
+    ];
+    $("[data-swatches]").append(...palette.map(([name, hex]) =>
+      el("button.swatch", { onclick: () => copy(hex), title: `Copy ${hex}` }, el("span", { style: { background: hex } }), el("small", {}, `${name}`), el("small", {}, hex))));
+
+    const stamp = [];
+    if (sm) stamp.push(`YouTube figures: ${fmtDate(sm.window.start)} – ${fmtDate(sm.window.end)}, from YouTube Studio.`);
+    if (state.live?.fetched) stamp.push(`Channel totals synced ${fmtDate(state.live.fetched.slice(0, 10))}.`);
+    stamp.push("Mod downloads from Modrinth and CurseForge.");
+    $("[data-kit-stamp]").textContent = stamp.join(" ");
+
+    $("[data-print]").addEventListener("click", () => window.print());
+    renderKitStats();
+  }
+
+  function renderKitStats() {
+    const box = $("[data-kit-stats]");
+    if (!box) return;
+    const sm = state.summary, live = state.live;
+    const tiles = [];
+    if (live?.subscribers) tiles.push(["Subscribers", fmtNum(live.subscribers), "Lifetime"]);
+    if (sm) {
+      tiles.push(["Views", fmtNum(sm.views), "Last 12 months"]);
+      if (!live?.subscribers) tiles.push(["Subscribers gained", "+" + fmtNum(sm.subscribersGained), "Last 12 months"]);
+      tiles.push(["Watch time", fmtNum(sm.watchHours) + " hrs", "Last 12 months"]);
+    }
+    tiles.push(["Mod downloads", state.modDownloads ? fmtNum(state.modDownloads) + "+" : "—", "All mods, all time"]);
+    if (sm) {
+      tiles.push(["Impressions", fmtNum(sm.impressions), "Thumbnail views, 12 mo"]);
+      tiles.push(["Click-through", `${sm.ctr}%`, "Thumbnail CTR, 12 mo"]);
+      tiles.push(["Avg. view duration", fmtDur(sm.avgViewDuration), "Across all content"]);
+      if (live?.subscribers) tiles.push(["Subscribers gained", "+" + fmtNum(sm.subscribersGained), "Last 12 months"]);
+      tiles.push(["Uploads", `${sm.uploads}`, `${sm.longUploads} videos · ${sm.shortUploads} Shorts, 12 mo`]);
+    }
+    box.replaceChildren(...tiles.slice(0, 8).map(([label, value, note]) =>
+      el("dl.panel.stat", {}, el("dt", {}, label), el("dd", {}, value), el("small", {}, note))));
+  }
+
+  /* ───────────────────────── hero readout ───────────────────────── */
+  function renderReadout() {
+    const sm = state.summary, live = state.live;
+    const set = (key, label, value) => {
+      const dd = $(`.readout [data-stat="${key}"]`);
+      if (!dd) return;
+      dd.textContent = value;
+      dd.previousElementSibling.textContent = label;
+    };
+    if (live?.subscribers) set("subscribers", "Subscribers", fmtNum(live.subscribers));
+    else if (sm) set("subscribers", "New subs · 12 mo", "+" + fmtNum(sm.subscribersGained));
+    if (live?.views) set("views", "Channel views", fmtNum(live.views));
+    else if (sm) set("views", "Views · 12 mo", fmtNum(sm.views));
+  }
+
+  /* ───────────────────────── contact ───────────────────────── */
+  function contact() {
+    const handle = S.contact?.discord;
+    const btn = $("[data-copy-discord]");
+    btn.addEventListener("click", () => {
+      copy(handle, "Discord username");
+      const label = $("[data-copy-label]");
+      label.textContent = "Copied ✓";
+      setTimeout(() => (label.textContent = "Copy"), 1800);
+    });
+    if (S.contact?.email) {
+      const a = $("[data-email]");
+      a.href = `mailto:${S.contact.email}`;
+      a.textContent = S.contact.email;
+      a.hidden = false;
+    }
+  }
+
+  /* ───────────────────────── boot ───────────────────────── */
+  async function boot() {
+    bindText();
+    buildTicks();
+    nav();
+    contact();
+    renderSocials();
+    renderProjects();
+    renderMods();
+
+    const [exported, synced] = await Promise.all([loadJSON("data/videos.json"), loadJSON("data/stats.json")]);
+    state.summary = exported?.summary || null;
+    state.live = synced?.youtube || null;
+    state.videos = mergeVideos(exported?.videos, synced?.videos);
+    const updated = synced?.generated || exported?.imported;
+    if (updated) $("[data-updated]").textContent = `updated ${fmtDate(updated.slice(0, 10))}`;
+
+    renderReadout();
+    renderLatest();
+    renderRecommended();
+    renderRoulette();
+    renderKit();
+    reveal();
+  }
+
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
+})();
