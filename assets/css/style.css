@@ -324,7 +324,6 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 .tab:hover { color: var(--text); }
 .tab[aria-selected="true"], .tab[aria-checked="true"] { background: rgba(111, 216, 255, 0.16); color: var(--cyan); }
 .latest .panel__bar .tabs { margin-left: auto; }
-.roulette__pool { align-self: flex-start; }
 
 /* ─────────── Mods ─────────── */
 .mods { display: grid; gap: 20px; }

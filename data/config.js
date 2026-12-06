@@ -20,7 +20,7 @@ window.SITE = {
     // YouTube Studio export). The channel ID is only needed for the daily auto-sync
     // (.github/workflows/stats.yml). Find it at youtube.com/account_advanced.
     channelId: "", // TODO
-    url: "", // TODO e.g. "https://www.youtube.com/@YourHandle"
+    url: "https://www.youtube.com/@BlueDuckYT",
     // Hand-picked videos for the "Recommended" row. Use the ID from the video URL
     // (youtube.com/watch?v=THIS_PART). Title/blurb are optional overrides.
     // Leave empty to show your 4 most-viewed long-form videos.
@@ -69,12 +69,12 @@ window.SITE = {
   // ── Socials ───────────────────────────────────────────────
   // `icon` is a Simple Icons slug (simpleicons.org). Unknown slugs fall back to a letter.
   socials: [
-    { label: "YouTube", icon: "youtube", url: "" }, // TODO
+    { label: "YouTube", icon: "youtube", url: "https://www.youtube.com/@BlueDuckYT", handle: "@BlueDuckYT" },
     { label: "Discord", icon: "discord", url: "", handle: "_blue_duck_" },
     { label: "Twitch", icon: "twitch", url: "" },
     { label: "X / Twitter", icon: "x", url: "" },
-    { label: "TikTok", icon: "tiktok", url: "" },
-    { label: "Instagram", icon: "instagram", url: "" },
+    { label: "TikTok", icon: "tiktok", url: "https://www.tiktok.com/@blueduckmods", handle: "@BlueDuckMods" },
+    { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/blueduckmods/", handle: "@BlueDuckMods" },
     { label: "Bluesky", icon: "bluesky", url: "" },
     { label: "Modrinth", icon: "modrinth", url: "https://modrinth.com/user/BlueDuckYT" },
     { label: "CurseForge", icon: "curseforge", url: "" },

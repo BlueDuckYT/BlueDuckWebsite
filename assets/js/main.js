@@ -199,24 +199,9 @@
     const reel = $("[data-roulette-reel]");
     const spinBtn = $("[data-roulette-spin]");
     const result = $("[data-roulette-result]");
-    let pool = "all";
-
-    const poolVideos = () => state.videos.filter((v) => pool === "all" || (pool === "short" ? v.short : !v.short));
-    const updateCount = () => ($("[data-roulette-count]").textContent = `${poolVideos().length} in the pool`);
-
-    // filter chips
-    const chips = el("div.tabs.roulette__pool", { role: "radiogroup", "aria-label": "Roulette pool" });
-    [["all", "Everything"], ["long", "Videos"], ["short", "Shorts"]].forEach(([key, label]) => {
-      const c = el("button.tab", { role: "radio", "aria-checked": key === pool }, label);
-      c.addEventListener("click", () => {
-        pool = key;
-        $$(".tab", chips).forEach((x) => x.setAttribute("aria-checked", x === c));
-        updateCount();
-        idle();
-      });
-      chips.append(c);
-    });
-    $(".roulette > p").after(chips);
+    // Long-form videos only; Shorts stay out of the roulette.
+    const poolVideos = () => state.videos.filter((v) => !v.short);
+    const updateCount = () => ($("[data-roulette-count]").textContent = `${poolVideos().length} videos`);
 
     const CHIP_W = 196, GAP = 10;
     function idle() {
