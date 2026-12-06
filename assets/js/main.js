@@ -48,10 +48,8 @@
     try { await navigator.clipboard.writeText(text); toast(`Copied ${label}`); }
     catch { toast(text); }
   }
-  async function loadJSON(url) {
-    try { const r = await fetch(url, { cache: "no-cache" }); return r.ok ? await r.json() : null; }
-    catch { return null; }
-  }
+  // YouTube refuses embeds on pages opened straight from disk, so link out there instead.
+  const fromDisk = location.protocol === "file:";
 
   /* ───────────────────────── data ───────────────────────── */
   const state = { videos: [], summary: null, live: null, modDownloads: null };
@@ -122,6 +120,7 @@
     img.addEventListener("error", () => (img.src = thumb(id)), { once: true });
     const btn = el("button.facade", { "aria-label": `Play: ${title || "video"}` }, img, el("span.facade__play", { html: ICON.play.replace('aria-hidden="true"', "") }));
     btn.addEventListener("click", () => {
+      if (fromDisk) return window.open(watchUrl(id), "_blank", "noopener");
       btn.replaceWith(el("iframe", {
         src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`,
         title: title || "YouTube video",
@@ -469,7 +468,7 @@
   }
 
   /* ───────────────────────── boot ───────────────────────── */
-  async function boot() {
+  function boot() {
     bindText();
     buildTicks();
     nav();
@@ -478,7 +477,9 @@
     renderProjects();
     renderMods();
 
-    const [exported, synced] = await Promise.all([loadJSON("data/videos.json"), loadJSON("data/stats.json")]);
+    // Loaded by <script> tags in index.html (not fetch), so the site also works from file://.
+    const exported = window.VIDEOS || null;
+    const synced = window.STATS || null;
     state.summary = exported?.summary || null;
     state.live = synced?.youtube || null;
     state.videos = mergeVideos(exported?.videos, synced?.videos);
