@@ -33,30 +33,24 @@ window.SITE = {
   },
 
   // ── Mods ──────────────────────────────────────────────────
-  // Every project on your Modrinth profile shows up automatically, with its
-  // icon, description and live download count. Use the settings below to tweak.
-  modrinthUser: "BlueDuckYT",
+  // Every mod on your CurseForge profile shows up automatically, with its icon,
+  // description, links and CurseForge download count (Modrinth downloads aren't
+  // counted). The data comes from modpackindex.com, which mirrors CurseForge.
+  modpackIndexAuthor: 24897, // CurseForge user "blueduck" on modpackindex.com
   mods: {
-    // Total downloads across CurseForge + Modrinth, entered by hand. The site
-    // shows whichever is higher: this or the live Modrinth-based count.
+    // Hide mods with fewer CurseForge downloads than this.
+    minDownloads: 50000,
+    // Headline total. Leave null to add up every mod's CurseForge downloads.
     totalDownloads: 47900000,
-    // Shown as big cards, in this order (Modrinth slugs).
+    // Shown as big cards, in this order (CurseForge slugs).
     featured: ["compound-v", "the-outer-end"],
-    // Projects to leave off the site.
+    // Mods to leave off even if they pass minDownloads.
     hide: [],
-    // Per-mod extras, keyed by Modrinth slug. All optional:
-    //   curseforge:          link to the CurseForge page
-    //   curseforgeDownloads: CurseForge's download count, added to Modrinth's
-    //                        (CurseForge has no public API, so enter it by hand)
-    //   video:               YouTube video ID for a "Watch the video" button
-    //   blurb:               your own description instead of Modrinth's
+    // Per-mod extras, keyed by CurseForge slug. All optional:
+    //   video: YouTube video ID for a "Watch the video" button
+    //   blurb: your own description instead of the CurseForge summary
     extras: {
-      "compound-v": { video: "BwBdjFgIwLg", curseforge: "" }, // TODO CurseForge link + downloads
-      "the-outer-end": {
-        curseforge: "https://www.curseforge.com/minecraft/mc-mods/the-outer-end", // TODO verify
-        curseforgeDownloads: 21800000, // TODO from a third-party site; check on CurseForge
-      },
-      jellyfishing: { curseforge: "https://www.curseforge.com/minecraft/mc-mods/jellyfishing" },
+      "compound-v": { video: "BwBdjFgIwLg" }, // "I Added Compound V to Minecraft"
     },
   },
 
@@ -83,7 +77,7 @@ window.SITE = {
     { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/blueduckmods/", handle: "@BlueDuckMods" },
     { label: "Bluesky", icon: "bluesky", url: "" },
     { label: "Modrinth", icon: "modrinth", url: "https://modrinth.com/user/BlueDuckYT", handle: "BlueDuckYT" },
-    { label: "CurseForge", icon: "curseforge", url: "" },
+    { label: "CurseForge", icon: "curseforge", url: "https://www.curseforge.com/members/blueduck/projects", handle: "blueduck" },
     { label: "GitHub", icon: "github", url: "https://github.com/BlueDuckYT", handle: "BlueDuckYT" },
   ],
 

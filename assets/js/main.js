@@ -252,20 +252,14 @@
   }
 
   /* ───────────────────────── mods ───────────────────────── */
-  // Every project on the Modrinth profile, merged with the per-mod extras in config.
+  // Every mod on the CurseForge profile (via ModPackIndex), merged with the extras in config.
   const modCfg = () => S.mods || {};
-  const modrinthUrl = (slug) => `https://modrinth.com/mod/${slug}`;
-  const titleCase = (t) => t.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   const cmpVer = (a, b) => {
     const x = a.split(".").map(Number), y = b.split(".").map(Number);
     for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0);
     return 0;
   };
   const latestMc = (versions = []) => versions.filter((v) => /^\d+\.\d+(\.\d+)?$/.test(v)).sort(cmpVer)[0];
-
-  function modDownloads(p) {
-    return (p.downloads || 0) + (modCfg().extras?.[p.slug]?.curseforgeDownloads || 0);
-  }
 
   function modIcon(p) {
     const letter = () => el("div.mod__icon", {}, p.title[0]);
@@ -277,27 +271,30 @@
 
   function modCard(p, featured) {
     const x = modCfg().extras?.[p.slug] || {};
-    const meta = [p.loaders?.map(titleCase).join(" / "), latestMc(p.gameVersions)].filter(Boolean).join(" · ");
+    const mc = latestMc(p.gameVersions);
+    const meta = [mc && `Minecraft ${mc}`, p.coAuthors?.length && `with ${p.coAuthors.join(", ")}`].filter(Boolean).join(" · ");
     return el(`article.panel.mod${featured ? ".mod--featured.panel--hud" : ""}`, {},
       el("div.mod__top", {},
         modIcon(p),
-        el("div", {}, el("h3", {}, p.title), el("p.mod__dl", {}, `${fmtNum(modDownloads(p))} downloads`))),
+        el("div", {}, el("h3", {}, p.title), el("p.mod__dl", {}, `${fmtNum(p.downloads)} downloads`))),
       el("p.mod__blurb", {}, x.blurb || p.description),
-      p.categories?.length ? el("div.tags", {}, p.categories.slice(0, 3).map((t) => el("span.tag", {}, titleCase(t)))) : null,
-      meta ? el("p.mod__meta.mono.muted", {}, meta) : null,
+      p.categories?.length ? el("div.tags", {}, p.categories.slice(0, 3).map((t) => el("span.tag", {}, t))) : null,
+      meta ? el("p.mod__meta.muted", {}, meta) : null,
       el("div.mod__links", {},
-        el("a.btn.btn--ghost", { href: modrinthUrl(p.slug), target: "_blank", rel: "noopener" }, "Modrinth"),
-        x.curseforge && el("a.btn.btn--ghost", { href: x.curseforge, target: "_blank", rel: "noopener" }, "CurseForge"),
+        el("a.btn.btn--ghost", { href: p.curseforge || `https://www.curseforge.com/minecraft/mc-mods/${p.slug}`, target: "_blank", rel: "noopener" }, "CurseForge"),
+        p.modrinth && el("a.btn.btn--ghost", { href: p.modrinth, target: "_blank", rel: "noopener" }, "Modrinth"),
         x.video && el("a.btn.btn--ghost", { href: watchUrl(x.video), target: "_blank", rel: "noopener" }, "Watch the video"))
     );
   }
 
   function drawMods(projects) {
     const wrap = $("[data-mods]");
-    const { featured = [], hide = [] } = modCfg();
-    const shown = projects.filter((p) => !hide.includes(p.slug)).sort((a, b) => modDownloads(b) - modDownloads(a));
+    const { featured = [], hide = [], minDownloads = 0, totalDownloads } = modCfg();
+    const shown = projects
+      .filter((p) => !hide.includes(p.slug) && (p.downloads || 0) >= minDownloads)
+      .sort((a, b) => b.downloads - a.downloads);
     if (!shown.length) {
-      wrap.replaceChildren(el("p.empty", { html: "No mods loaded. Check <code>modrinthUser</code> in <code>data/config.js</code>." }));
+      wrap.replaceChildren(el("p.empty", { html: "No mods loaded. Check <code>modpackIndexAuthor</code> in <code>data/config.js</code>." }));
       return;
     }
     const top = featured.map((slug) => shown.find((p) => p.slug === slug)).filter(Boolean);
@@ -306,28 +303,32 @@
       top.length ? el("div.mods__featured", {}, top.map((p) => modCard(p, true))) : "",
       el("div.mods__grid", {}, others.map((p) => modCard(p, false)))
     );
-    const counted = shown.reduce((n, p) => n + modDownloads(p), 0);
-    setModTotal(Math.max(counted, modCfg().totalDownloads || 0), shown.length);
+    // Headline total covers every mod, including the ones too small to show.
+    setModTotal(totalDownloads || projects.reduce((n, p) => n + (p.downloads || 0), 0), shown.length);
     if (state.revealed) reveal();
   }
 
   function renderMods() {
-    const user = S.modrinthUser;
+    const author = window.MODS?.author;
     const link = $("[data-mods-profile]");
-    if (user) link.href = `https://modrinth.com/user/${user}`;
-    else link.classList.add("is-disabled");
+    const profile = author?.curseforge ? `${author.curseforge}/projects` : (S.socials || []).find((x) => x.icon === "curseforge")?.url;
+    if (profile) link.href = profile; else link.classList.add("is-disabled");
 
-    // Snapshot first (instant, works offline), then live numbers from Modrinth.
-    if (window.MODS?.projects) drawMods(window.MODS.projects);
-    if (!user) return;
-    fetch(`https://api.modrinth.com/v2/user/${encodeURIComponent(user)}/projects`)
+    // Snapshot first (instant, works offline), then live CurseForge counts.
+    const snapshot = window.MODS?.projects || [];
+    if (snapshot.length) drawMods(snapshot);
+    const id = S.modpackIndexAuthor;
+    if (!id) return;
+    fetch(`https://www.modpackindex.com/api/v1/author/${id}/mods?per_page=100`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((list) => drawMods(list
-        .filter((p) => p.status === "approved" || p.status === "archived")
-        .map((p) => ({
-          slug: p.slug, title: p.title, description: p.description, downloads: p.downloads, icon: p.icon_url,
-          categories: p.categories, loaders: p.loaders, gameVersions: p.game_versions,
-        }))))
+      .then(({ data = [] }) => {
+        if (!data.length) return;
+        const bySlug = new Map(snapshot.map((p) => [p.slug, p]));
+        drawMods(data.map((m) => ({
+          ...(bySlug.get(m.slug) || { slug: m.slug, title: m.name, description: m.summary, icon: m.thumbnail_url, categories: (m.categories || []).map((c) => c.name) }),
+          downloads: m.downloads,
+        })));
+      })
       .catch(() => { /* keep the snapshot */ });
   }
 
@@ -412,7 +413,7 @@
     const stamp = [];
     if (sm) stamp.push(`YouTube figures: ${fmtDate(sm.window.start)} – ${fmtDate(sm.window.end)}, from YouTube Studio.`);
     if (state.live?.fetched) stamp.push(`Channel totals synced ${fmtDate(state.live.fetched.slice(0, 10))}.`);
-    stamp.push("Mod downloads: all mods, CurseForge and Modrinth combined.");
+    stamp.push("Mod downloads from CurseForge.");
     $("[data-kit-stamp]").textContent = stamp.join(" ");
 
     $("[data-print]").addEventListener("click", () => window.print());

@@ -11,7 +11,7 @@ Opened from disk, videos open on YouTube instead of playing inline (YouTube bloc
 | `data/config.js` | **Edit this.** Bio, socials, mods, side projects, media-kit copy. Search for `TODO`. |
 | `data/videos.js` | Video list and 12-month totals, generated from a YouTube Studio export. |
 | `data/stats.js` | Newest uploads and live channel totals, refreshed daily by GitHub Actions. |
-| `data/mods.js` | Snapshot of every project on your Modrinth profile, refreshed daily. |
+| `data/mods.js` | Snapshot of every mod on your CurseForge profile, refreshed daily. |
 | `assets/` | CSS, JS and images. |
 
 ## Updating stats
@@ -30,7 +30,7 @@ Keep the folder's original name: the date range in it labels the media-kit figur
 
 **Daily auto-sync** (optional): set `youtube.channelId` in `data/config.js`, or add a `CHANNEL_ID` repository variable. The workflow in `.github/workflows/stats.yml` then pulls the newest uploads from the public RSS feed. Add a `YOUTUBE_API_KEY` secret as well to get the live subscriber count and total channel views.
 
-**Mods**: every project on the Modrinth profile in `modrinthUser` shows automatically. Download counts refresh live in the visitor's browser, with `data/mods.js` as the fallback. CurseForge has no public API, so CurseForge links and download counts go in `mods.extras` in the config by hand.
+**Mods**: every mod on the CurseForge profile shows automatically, with CurseForge download counts (Modrinth downloads aren't counted). CurseForge has no keyless API, so the data comes from [ModPackIndex](https://www.modpackindex.com), which mirrors it: `modpackIndexAuthor` in the config picks the author. Mods under `mods.minDownloads` (50,000) are hidden. Counts refresh live in the browser, with `data/mods.js` as the fallback.
 
 ## Hosting on GitHub Pages
 
