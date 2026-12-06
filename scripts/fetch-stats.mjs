@@ -58,6 +58,11 @@ async function scrapeChannelPage(url) {
     html.match(/"(?:content|simpleText|text)":"([\d.,]+\s*[KMB]?) subscribers"/i)?.[1] ||
     html.match(/"subscriberCountText":\{[^}]*?"simpleText":"([\d.,]+\s*[KMB]?) subscribers"/i)?.[1] ||
     html.match(/"label":"([\d.,]+\s*(?:thousand|million)?) subscribers"/i)?.[1]?.replace(/ thousand/i, "K").replace(/ million/i, "M");
+  if (!subsText) {
+    // Log what the page looks like so the patterns above can be updated.
+    const near = [...html.matchAll(/.{0,100}subscriber.{0,60}/gi)].slice(0, 4).map((m) => m[0]);
+    console.log("Subscriber count not found. Nearby text:\n  " + (near.join("\n  ") || "(none)"));
+  }
   return { id, subscribers: parseCount(subsText), subsText };
 }
 
