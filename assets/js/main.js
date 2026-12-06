@@ -306,7 +306,8 @@
       top.length ? el("div.mods__featured", {}, top.map((p) => modCard(p, true))) : "",
       el("div.mods__grid", {}, others.map((p) => modCard(p, false)))
     );
-    setModTotal(shown.reduce((n, p) => n + modDownloads(p), 0), shown.length);
+    const counted = shown.reduce((n, p) => n + modDownloads(p), 0);
+    setModTotal(Math.max(counted, modCfg().totalDownloads || 0), shown.length);
     if (state.revealed) reveal();
   }
 
@@ -407,7 +408,7 @@
     const stamp = [];
     if (sm) stamp.push(`YouTube figures: ${fmtDate(sm.window.start)} – ${fmtDate(sm.window.end)}, from YouTube Studio.`);
     if (state.live?.fetched) stamp.push(`Channel totals synced ${fmtDate(state.live.fetched.slice(0, 10))}.`);
-    stamp.push("Mod downloads: Modrinth (live) plus CurseForge figures entered by hand.");
+    stamp.push("Mod downloads: all mods, CurseForge and Modrinth combined.");
     $("[data-kit-stamp]").textContent = stamp.join(" ");
 
     $("[data-print]").addEventListener("click", () => window.print());

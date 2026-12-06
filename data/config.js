@@ -34,6 +34,9 @@ window.SITE = {
   // icon, description and live download count. Use the settings below to tweak.
   modrinthUser: "BlueDuckYT",
   mods: {
+    // Total downloads across CurseForge + Modrinth, entered by hand. The site
+    // shows whichever is higher: this or the live Modrinth-based count.
+    totalDownloads: 47900000,
     // Shown as big cards, in this order (Modrinth slugs).
     featured: ["compound-v", "the-outer-end"],
     // Projects to leave off the site.
