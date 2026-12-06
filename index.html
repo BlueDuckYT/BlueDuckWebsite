@@ -4,11 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Blue Duck</title>
-  <meta name="description" content="Blue Duck: videos, Minecraft mods like The Outer End and Jellyfishing, side projects, and a media kit." />
+  <meta name="description" content="Blue Duck: Minecraft videos, mods like Compound V and The Outer End, side projects, and a media kit." />
   <meta name="theme-color" content="#070b1f" />
+  <!-- Link previews need full URLs. Update these if you move to a custom domain. -->
+  <link rel="canonical" href="https://blueduckyt.github.io/BlueDuckWebsite/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://blueduckyt.github.io/BlueDuckWebsite/" />
   <meta property="og:title" content="Blue Duck" />
-  <meta property="og:description" content="Videos, Minecraft mods, and the occasional side project." />
-  <meta property="og:image" content="assets/img/duck.png" />
+  <meta property="og:description" content="Minecraft videos, mods, and the occasional side project." />
+  <meta property="og:image" content="https://blueduckyt.github.io/BlueDuckWebsite/assets/img/duck.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 
@@ -20,6 +25,7 @@
   <script src="data/config.js"></script>
   <script src="data/videos.js"></script>
   <script src="data/stats.js"></script>
+  <script src="data/mods.js"></script>
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -145,6 +151,7 @@
         <p class="hud-label">02 // Mods</p>
         <h2>Minecraft mods</h2>
         <p class="section__note"><span class="mono" data-mod-total>—</span> downloads and counting</p>
+        <a class="link-arrow" data-mods-profile href="#" target="_blank" rel="noopener">Modrinth profile</a>
       </header>
       <div class="mods" data-mods></div>
     </section>
@@ -191,20 +198,6 @@
           <div class="panel kit__audience" data-audience-wrap>
             <h4 class="hud-label">Audience</h4>
             <dl data-audience></dl>
-          </div>
-
-          <div class="panel kit__brand">
-            <h4 class="hud-label">Brand colours</h4>
-            <div class="swatches" data-swatches></div>
-          </div>
-
-          <div class="panel kit__assets">
-            <h4 class="hud-label">Assets</h4>
-            <ul class="assets">
-              <li><a href="assets/img/duck.png" download>Mascot, pose A <span class="mono muted">PNG</span></a></li>
-              <li><a href="assets/img/duck-alt.png" download>Mascot, pose B <span class="mono muted">PNG</span></a></li>
-              <li><a href="assets/img/galaxy.webp" download>Background <span class="mono muted">WEBP</span></a></li>
-            </ul>
           </div>
         </div>
 

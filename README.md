@@ -11,6 +11,7 @@ Opened from disk, videos open on YouTube instead of playing inline (YouTube bloc
 | `data/config.js` | **Edit this.** Bio, socials, mods, side projects, media-kit copy. Search for `TODO`. |
 | `data/videos.js` | Video list and 12-month totals, generated from a YouTube Studio export. |
 | `data/stats.js` | Newest uploads and live channel totals, refreshed daily by GitHub Actions. |
+| `data/mods.js` | Snapshot of every project on your Modrinth profile, refreshed daily. |
 | `assets/` | CSS, JS and images. |
 
 ## Updating stats
@@ -29,8 +30,18 @@ Keep the folder's original name: the date range in it labels the media-kit figur
 
 **Daily auto-sync** (optional): set `youtube.channelId` in `data/config.js`, or add a `CHANNEL_ID` repository variable. The workflow in `.github/workflows/stats.yml` then pulls the newest uploads from the public RSS feed. Add a `YOUTUBE_API_KEY` secret as well to get the live subscriber count and total channel views.
 
-**Mod downloads** load live from Modrinth in the visitor's browser. Each mod's `fallbackDownloads` value in the config is shown if that request fails.
+**Mods**: every project on the Modrinth profile in `modrinthUser` shows automatically. Download counts refresh live in the visitor's browser, with `data/mods.js` as the fallback. CurseForge has no public API, so CurseForge links and download counts go in `mods.extras` in the config by hand.
 
-## Hosting
+## Hosting on GitHub Pages
 
-Any static host works: GitHub Pages (Settings → Pages → deploy from branch), Netlify, Cloudflare Pages or Vercel.
+The workflow in `.github/workflows/pages.yml` deploys the site. It publishes only `index.html`, `404.html`, `assets/` and `data/`; scripts and docs stay out.
+
+One-time setup:
+
+1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to the default branch, or run **Actions → Deploy to GitHub Pages → Run workflow**.
+3. The site goes live at https://blueduckyt.github.io/BlueDuckWebsite/.
+
+It redeploys on every push to the default branch, and after each daily stats sync.
+
+**Custom domain:** add a `CNAME` file containing just the domain (for example `blueduck.dev`) and point the domain's DNS at GitHub Pages ([GitHub's guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)). Then update the full URLs in the `<head>` of `index.html`, and change `<base href="/BlueDuckWebsite/">` in `404.html` to `<base href="/">`.

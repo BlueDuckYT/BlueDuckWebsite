@@ -30,41 +30,29 @@ window.SITE = {
   },
 
   // ── Mods ──────────────────────────────────────────────────
-  // Download counts load live from Modrinth when the slug is right.
-  // `fallbackDownloads` is shown if the live request fails.
-  mods: [
-    {
-      name: "Compound V",
-      blurb: "Superpowers in Minecraft. It started as a video and grew into a full mod with 15+ powers and regular updates.", // TODO check wording
-      modrinth: "compound-v", // TODO verify slug
-      curseforge: "", // TODO
-      tags: ["Superpowers", "Combat"],
-      featured: true,
-      video: "BwBdjFgIwLg", // "I Added Compound V to Minecraft"
+  // Every project on your Modrinth profile shows up automatically, with its
+  // icon, description and live download count. Use the settings below to tweak.
+  modrinthUser: "BlueDuckYT",
+  mods: {
+    // Shown as big cards, in this order (Modrinth slugs).
+    featured: ["compound-v", "the-outer-end"],
+    // Projects to leave off the site.
+    hide: [],
+    // Per-mod extras, keyed by Modrinth slug. All optional:
+    //   curseforge:          link to the CurseForge page
+    //   curseforgeDownloads: CurseForge's download count, added to Modrinth's
+    //                        (CurseForge has no public API, so enter it by hand)
+    //   video:               YouTube video ID for a "Watch the video" button
+    //   blurb:               your own description instead of Modrinth's
+    extras: {
+      "compound-v": { video: "BwBdjFgIwLg", curseforge: "" }, // TODO CurseForge link + downloads
+      "the-outer-end": {
+        curseforge: "https://www.curseforge.com/minecraft/mc-mods/the-outer-end", // TODO verify
+        curseforgeDownloads: 21800000, // TODO from a third-party site; check on CurseForge
+      },
+      jellyfishing: { curseforge: "https://www.curseforge.com/minecraft/mc-mods/jellyfishing" },
     },
-    {
-      name: "The Outer End",
-      blurb: "An End expansion that adds new biomes, structures and mobs to a dimension that needed them.",
-      modrinth: "the-outer-end", // TODO verify slug
-      curseforge: "https://www.curseforge.com/minecraft/mc-mods/the-outer-end", // TODO verify
-      tags: ["Worldgen", "Mobs", "End"],
-      fallbackDownloads: 21800000,
-    },
-    {
-      name: "Jellyfishing",
-      blurb: "A small vanilla+ mod about catching jellyfish. Made with StevePlayzz_ and JustoPlayzz_.",
-      modrinth: "jellyfishing",
-      curseforge: "https://www.curseforge.com/minecraft/mc-mods/jellyfishing",
-      tags: ["Vanilla+", "Creatures"],
-    },
-    {
-      name: "More Jellyfish",
-      blurb: "An add-on for Jellyfishing with a whole new set of jellyfish to catch.",
-      modrinth: "more-jellyfish", // TODO verify slug
-      curseforge: "",
-      tags: ["Add-on"],
-    },
-  ],
+  },
 
   // ── Side projects ─────────────────────────────────────────
   projects: [
@@ -88,7 +76,7 @@ window.SITE = {
     { label: "TikTok", icon: "tiktok", url: "" },
     { label: "Instagram", icon: "instagram", url: "" },
     { label: "Bluesky", icon: "bluesky", url: "" },
-    { label: "Modrinth", icon: "modrinth", url: "https://modrinth.com/user/BlueDuck" }, // TODO verify
+    { label: "Modrinth", icon: "modrinth", url: "https://modrinth.com/user/BlueDuckYT" },
     { label: "CurseForge", icon: "curseforge", url: "" },
     { label: "GitHub", icon: "github", url: "https://github.com/BlueDuckYT" },
   ],

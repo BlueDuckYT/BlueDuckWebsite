@@ -109,7 +109,12 @@
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
     }), { rootMargin: "0px 0px -8% 0px" });
-    $$(".section__head, .panel, .vcard, .social, .stat").forEach((n) => { n.classList.add("reveal"); io.observe(n); });
+    state.revealed = true;
+    $$(".section__head, .panel, .vcard, .social, .stat").forEach((n) => {
+      if (n.classList.contains("reveal")) return;
+      n.classList.add("reveal");
+      io.observe(n);
+    });
   }
 
   /* ───────────────────────── videos ───────────────────────── */
@@ -262,70 +267,89 @@
   }
 
   /* ───────────────────────── mods ───────────────────────── */
-  function renderMods() {
-    const wrap = $("[data-mods]");
-    const mods = S.mods || [];
-    const cards = new Map();
+  // Every project on the Modrinth profile, merged with the per-mod extras in config.
+  const modCfg = () => S.mods || {};
+  const modrinthUrl = (slug) => `https://modrinth.com/mod/${slug}`;
+  const titleCase = (t) => t.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const cmpVer = (a, b) => {
+    const x = a.split(".").map(Number), y = b.split(".").map(Number);
+    for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0);
+    return 0;
+  };
+  const latestMc = (versions = []) => versions.filter((v) => /^\d+\.\d+(\.\d+)?$/.test(v)).sort(cmpVer)[0];
 
-    mods.forEach((m) => {
-      const icon = el("div.mod__icon", {}, m.name[0]);
-      const dl = el("p.mod__dl", {}, m.fallbackDownloads ? `${fmtNum(m.fallbackDownloads)} downloads` : "");
-      const links = el("div.mod__links", {},
-        m.modrinth && el("a.btn.btn--ghost", { href: `https://modrinth.com/mod/${m.modrinth}`, target: "_blank", rel: "noopener" }, "Modrinth"),
-        m.curseforge && el("a.btn.btn--ghost", { href: m.curseforge, target: "_blank", rel: "noopener" }, "CurseForge"),
-        m.video && el("a.btn.btn--ghost", { href: watchUrl(m.video), target: "_blank", rel: "noopener" }, "Watch the video")
-      );
-      const card = el(`article.panel.mod${m.featured ? ".mod--featured.panel--hud" : ""}`, {},
-        el("div.mod__top", {}, icon, el("div", {}, el("h3", {}, m.name), dl)),
-        el("p.mod__blurb", {}, m.blurb),
-        m.tags?.length ? el("div.tags", {}, m.tags.map((t) => el("span.tag", {}, t))) : null,
-        links
-      );
-      wrap.append(card);
-      if (m.modrinth) cards.set(m.modrinth, { m, icon, dl });
-    });
-
-    const modrinthProfile = (S.socials || []).find((s) => s.icon === "modrinth")?.url;
-    if (modrinthProfile) {
-      wrap.append(el("a.panel.mod.mod--more", { href: modrinthProfile, target: "_blank", rel: "noopener" },
-        el("span.hud-label", {}, "Full catalogue"),
-        el("h3", {}, "Everything else on Modrinth"),
-        el("span.link-arrow", {}, "Open profile")));
-    }
-
-    // Fallback total until live data arrives
-    const fallbackTotal = mods.reduce((n, m) => n + (m.fallbackDownloads || 0), 0);
-    setModTotal(fallbackTotal || null, true);
-
-    // Live numbers from Modrinth (its API allows browser requests).
-    const slugs = [...cards.keys()];
-    if (!slugs.length) return;
-    fetch(`https://api.modrinth.com/v2/projects?ids=${encodeURIComponent(JSON.stringify(slugs))}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((projects) => {
-        let total = 0;
-        const found = new Set();
-        for (const p of projects) {
-          const c = cards.get(p.slug) || cards.get(p.id);
-          if (!c) continue;
-          found.add(c.m.modrinth);
-          // Modrinth only counts Modrinth downloads; keep the larger number if a cross-platform figure was given.
-          const n = Math.max(p.downloads || 0, c.m.fallbackDownloads || 0);
-          total += n;
-          c.dl.textContent = `${fmtNum(n)} downloads`;
-          if (p.icon_url) c.icon.replaceWith(el("img.mod__icon", { src: p.icon_url, alt: "", loading: "lazy" }));
-        }
-        for (const [slug, c] of cards) if (!found.has(slug)) total += c.m.fallbackDownloads || 0;
-        if (total) setModTotal(total, false);
-      })
-      .catch(() => { /* keep fallbacks */ });
+  function modDownloads(p) {
+    return (p.downloads || 0) + (modCfg().extras?.[p.slug]?.curseforgeDownloads || 0);
   }
 
-  function setModTotal(n, approx) {
+  function modIcon(p) {
+    const letter = () => el("div.mod__icon", {}, p.title[0]);
+    if (!p.icon) return letter();
+    const img = el("img.mod__icon", { src: p.icon, alt: "", loading: "lazy", width: 76, height: 76 });
+    img.addEventListener("error", () => img.replaceWith(letter()), { once: true });
+    return img;
+  }
+
+  function modCard(p, featured) {
+    const x = modCfg().extras?.[p.slug] || {};
+    const meta = [p.loaders?.map(titleCase).join(" / "), latestMc(p.gameVersions)].filter(Boolean).join(" · ");
+    return el(`article.panel.mod${featured ? ".mod--featured.panel--hud" : ""}`, {},
+      el("div.mod__top", {},
+        modIcon(p),
+        el("div", {}, el("h3", {}, p.title), el("p.mod__dl", {}, `${fmtNum(modDownloads(p))} downloads`))),
+      el("p.mod__blurb", {}, x.blurb || p.description),
+      p.categories?.length ? el("div.tags", {}, p.categories.slice(0, 3).map((t) => el("span.tag", {}, titleCase(t)))) : null,
+      meta ? el("p.mod__meta.mono.muted", {}, meta) : null,
+      el("div.mod__links", {},
+        el("a.btn.btn--ghost", { href: modrinthUrl(p.slug), target: "_blank", rel: "noopener" }, "Modrinth"),
+        x.curseforge && el("a.btn.btn--ghost", { href: x.curseforge, target: "_blank", rel: "noopener" }, "CurseForge"),
+        x.video && el("a.btn.btn--ghost", { href: watchUrl(x.video), target: "_blank", rel: "noopener" }, "Watch the video"))
+    );
+  }
+
+  function drawMods(projects) {
+    const wrap = $("[data-mods]");
+    const { featured = [], hide = [] } = modCfg();
+    const shown = projects.filter((p) => !hide.includes(p.slug)).sort((a, b) => modDownloads(b) - modDownloads(a));
+    if (!shown.length) {
+      wrap.replaceChildren(el("p.empty", { html: "No mods loaded. Check <code>modrinthUser</code> in <code>data/config.js</code>." }));
+      return;
+    }
+    const top = featured.map((slug) => shown.find((p) => p.slug === slug)).filter(Boolean);
+    const others = shown.filter((p) => !top.includes(p));
+    wrap.replaceChildren(
+      top.length ? el("div.mods__featured", {}, top.map((p) => modCard(p, true))) : "",
+      el("div.mods__grid", {}, others.map((p) => modCard(p, false)))
+    );
+    setModTotal(shown.reduce((n, p) => n + modDownloads(p), 0), shown.length);
+    if (state.revealed) reveal();
+  }
+
+  function renderMods() {
+    const user = S.modrinthUser;
+    const link = $("[data-mods-profile]");
+    if (user) link.href = `https://modrinth.com/user/${user}`;
+    else link.classList.add("is-disabled");
+
+    // Snapshot first (instant, works offline), then live numbers from Modrinth.
+    if (window.MODS?.projects) drawMods(window.MODS.projects);
+    if (!user) return;
+    fetch(`https://api.modrinth.com/v2/user/${encodeURIComponent(user)}/projects`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((list) => drawMods(list
+        .filter((p) => p.status === "approved" || p.status === "archived")
+        .map((p) => ({
+          slug: p.slug, title: p.title, description: p.description, downloads: p.downloads, icon: p.icon_url,
+          categories: p.categories, loaders: p.loaders, gameVersions: p.game_versions,
+        }))))
+      .catch(() => { /* keep the snapshot */ });
+  }
+
+  function setModTotal(n, count) {
     state.modDownloads = n;
-    const txt = n ? fmtNum(n) + (approx ? "+" : "") : "—";
+    const txt = n ? fmtNum(n) : "—";
     $$('[data-stat="modDownloads"], [data-mod-total]').forEach((x) => (x.textContent = txt));
-    $$('[data-stat="modCount"]').forEach((x) => (x.textContent = (S.mods || []).length));
+    $$('[data-stat="modCount"]').forEach((x) => (x.textContent = count));
     renderKitStats();
   }
 
@@ -395,16 +419,10 @@
     if (facts.length) aud.append(...facts.map((f) => el("div", {}, el("dt", {}, f.label), el("dd", {}, f.value))));
     else $("[data-audience-wrap]").hidden = true;
 
-    const palette = [
-      ["Feather", "#6fd8ff"], ["Body", "#3f8cff"], ["Wing", "#2b4fa3"], ["Nebula", "#9d7bff"], ["Beak", "#f5c862"],
-    ];
-    $("[data-swatches]").append(...palette.map(([name, hex]) =>
-      el("button.swatch", { onclick: () => copy(hex), title: `Copy ${hex}` }, el("span", { style: { background: hex } }), el("small", {}, `${name}`), el("small", {}, hex))));
-
     const stamp = [];
     if (sm) stamp.push(`YouTube figures: ${fmtDate(sm.window.start)} – ${fmtDate(sm.window.end)}, from YouTube Studio.`);
     if (state.live?.fetched) stamp.push(`Channel totals synced ${fmtDate(state.live.fetched.slice(0, 10))}.`);
-    stamp.push("Mod downloads from Modrinth and CurseForge.");
+    stamp.push("Mod downloads: Modrinth (live) plus CurseForge figures entered by hand.");
     $("[data-kit-stamp]").textContent = stamp.join(" ");
 
     $("[data-print]").addEventListener("click", () => window.print());
@@ -422,7 +440,7 @@
       if (!live?.subscribers) tiles.push(["Subscribers gained", "+" + fmtNum(sm.subscribersGained), "Last 12 months"]);
       tiles.push(["Watch time", fmtNum(sm.watchHours) + " hrs", "Last 12 months"]);
     }
-    tiles.push(["Mod downloads", state.modDownloads ? fmtNum(state.modDownloads) + "+" : "—", "All mods, all time"]);
+    tiles.push(["Mod downloads", state.modDownloads ? fmtNum(state.modDownloads) : "—", "All mods, all time"]);
     if (sm) {
       tiles.push(["Impressions", fmtNum(sm.impressions), "Thumbnail views, 12 mo"]);
       tiles.push(["Click-through", `${sm.ctr}%`, "Thumbnail CTR, 12 mo"]);
