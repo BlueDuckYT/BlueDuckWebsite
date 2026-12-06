@@ -375,11 +375,15 @@
   function renderSocials() {
     const wrap = $("[data-socials]");
     (S.socials || []).forEach((s) => {
-      const sub = s.url ? (s.handle || s.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : s.handle ? `${s.handle} · tap to copy` : "Coming soon";
-      const inner = [socialIcon(s.icon, s.label), el("span", {}, el("strong", {}, s.label), el("small", {}, sub))];
+      const sub = s.url ? (s.handle || s.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : s.handle || "Coming soon";
+      const copyable = !s.url && s.handle;
+      const inner = [socialIcon(s.icon, s.label), el("span", {},
+        el("strong", {}, s.label, copyable ? el("span.social__copy.mono", {}, "Copy") : null),
+        el("small", {}, sub))];
       let card;
       if (s.url) card = el("a.social", { href: s.url, target: "_blank", rel: "noopener" }, inner);
-      else if (s.handle) card = el("button.social", { onclick: () => copy(s.handle, `${s.label} username`) }, inner);
+      else if (s.handle) card = el("button.social", { onclick: () => copy(s.handle, `${s.label} username`), title: "Copy username", "aria-label": `Copy ${s.label} username ${s.handle}` },
+        inner);
       else card = el("div.social.is-soon", {}, inner);
       wrap.append(card);
     });

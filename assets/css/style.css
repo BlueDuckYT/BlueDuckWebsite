@@ -386,8 +386,10 @@ a.social:hover, button.social:hover { transform: translateY(-3px); border-color:
 button.social { text-align: left; width: 100%; }
 .social__icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(111, 216, 255, 0.1); flex-shrink: 0; font: 700 18px var(--font-display); color: var(--cyan); }
 .social__icon img { width: 22px; height: 22px; }
+.social > span:not(.social__icon):not(.social__copy) { min-width: 0; flex: 1; }
 .social strong { display: block; font-weight: 600; font-size: 15px; }
-.social small { color: var(--muted); font-size: 13px; }
+.social small { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.social__copy { margin-left: 8px; vertical-align: 2px; padding: 3px 6px; border-radius: 6px; font-size: 11px; color: var(--cyan); background: rgba(111, 216, 255, 0.1); }
 .social.is-soon > * { opacity: 0.5; }
 .social.is-soon { border-style: dashed; background: rgba(8, 13, 36, 0.4); }
 
@@ -480,7 +482,7 @@ button.social { text-align: left; width: 100%; }
   .socials { grid-template-columns: 1fr 1fr; gap: 10px; }
   .social { padding: 12px; gap: 10px; }
   .social__icon { width: 34px; height: 34px; }
-  .social small { font-size: 12px; overflow-wrap: anywhere; }
+  .social small { font-size: 12px; }
   .panel { padding: 18px; }
 }
 

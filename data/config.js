@@ -79,9 +79,9 @@ window.SITE = {
     { label: "TikTok", icon: "tiktok", url: "https://www.tiktok.com/@blueduckmods", handle: "@BlueDuckMods" },
     { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/blueduckmods/", handle: "@BlueDuckMods" },
     { label: "Bluesky", icon: "bluesky", url: "" },
-    { label: "Modrinth", icon: "modrinth", url: "https://modrinth.com/user/BlueDuckYT" },
+    { label: "Modrinth", icon: "modrinth", url: "https://modrinth.com/user/BlueDuckYT", handle: "BlueDuckYT" },
     { label: "CurseForge", icon: "curseforge", url: "" },
-    { label: "GitHub", icon: "github", url: "https://github.com/BlueDuckYT" },
+    { label: "GitHub", icon: "github", url: "https://github.com/BlueDuckYT", handle: "BlueDuckYT" },
   ],
 
   // ── Contact ───────────────────────────────────────────────
