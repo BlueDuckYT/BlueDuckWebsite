@@ -428,6 +428,26 @@
       .catch(() => fallback("Couldn't load products right now."));
   }
 
+  /* ───────────────────────── easter egg ───────────────────────── */
+  /** Five quick clicks on the hero duck swap in the rare light-blue duck (and back). */
+  function easterEgg() {
+    const duck = $(".reactor__duck");
+    if (!duck) return;
+    let clicks = 0, timer;
+    duck.addEventListener("click", () => {
+      clicks++;
+      clearTimeout(timer);
+      timer = setTimeout(() => (clicks = 0), 1200);
+      if (clicks < 5) return;
+      clicks = 0;
+      const rare = duck.dataset.rare !== "1";
+      duck.dataset.rare = rare ? "1" : "";
+      duck.classList.remove("is-flip"); void duck.offsetWidth; duck.classList.add("is-flip");
+      setTimeout(() => (duck.src = ROOT + (rare ? "assets/img/duck.webp" : "assets/img/duck-alt.webp")), 300);
+      toast(rare ? "You found the rare light-blue duck!" : "Back to the classic duck.");
+    });
+  }
+
   /* ───────────────────────── Ko-fi floating button ───────────────────────── */
   /** Loads Ko-fi's own floating "Support me" widget. If Ko-fi can't be reached, nothing shows. */
   function kofiButton() {
@@ -671,6 +691,7 @@
     renderProjects();
     renderDownload();
     kofiButton();
+    easterEgg();
     renderMods();
 
     // Loaded by <script> tags in index.html (not fetch), so the site also works from file://.

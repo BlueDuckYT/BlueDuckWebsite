@@ -723,3 +723,11 @@ button.social { text-align: left; width: 100%; }
 .att-warn strong { color: var(--gold); font-weight: 600; }
 .kit__cta .att-warn { margin-top: 12px; }
 .att-hero__note a, .att-specs a { color: var(--cyan); }
+
+/* Easter egg: the rare light-blue duck */
+.reactor__duck.is-flip { animation: duck-flip .6s ease-in-out, bob 5s ease-in-out .6s infinite; }
+@keyframes duck-flip {
+  0% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, -50%) scale(.5) rotate(200deg); opacity: .15; }
+  100% { transform: translate(-50%, -50%); }
+}
