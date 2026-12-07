@@ -428,6 +428,63 @@
       .catch(() => fallback("Couldn't load products right now."));
   }
 
+  /* ───────────────────────── subscriber goal ───────────────────────── */
+  /** "Road to 15K" bar: progress toward the first goal above the current subscriber count. */
+  function renderGoal() {
+    const slots = $$("[data-goal]");
+    const subs = subscriberCount();
+    const goal = (S.youtube?.goals || []).slice().sort((a, b) => a - b).find((g) => g > subs);
+    if (!slots.length || !subs || !goal) return;
+    const n = (x) => x.toLocaleString("en");
+    const pct = Math.min(100, (subs / goal) * 100);
+    const sub = (S.youtube?.url || "").replace(/\/$/, "") + "?sub_confirmation=1";
+    slots.forEach((slot) => {
+      const fill = el("span.goal__fill");
+      slot.replaceChildren(
+        el("div.goal__top", {}, el("span.hud-label", {}, `Road to ${fmtNum(goal)}`), el("span.goal__nums.mono", {}, `${n(subs)} / ${n(goal)}`)),
+        el("div.goal__track", { role: "progressbar", "aria-label": `Subscribers toward the ${fmtNum(goal)} goal`, "aria-valuemin": 0, "aria-valuemax": goal, "aria-valuenow": subs }, fill),
+        el("div.goal__bottom", {}, el("span.muted", {}, `${n(goal - subs)} to go`),
+          S.youtube?.url ? el("a.link-arrow", { href: sub, target: "_blank", rel: "noopener" }, "Subscribe") : null));
+      slot.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => (fill.style.width = pct.toFixed(1) + "%")));
+    });
+  }
+
+  /* ───────────────────────── Patreon: early access → free ───────────────────────── */
+  function renderPatreon() {
+    const boxes = $$("[data-patreon-cards]");
+    if (!boxes.length) return;
+    const pat = S.patreon || {};
+    const early = pat.early || {};
+    const freeMod = pat.free?.slug && (window.MODS?.projects || []).find((m) => m.slug === pat.free.slug);
+    const cards = () => {
+      const out = [];
+      out.push(el("article.patreon__card.patreon__card--early", {},
+        el("span.patreon__tag", {}, "Early access · Patreon"),
+        el("div.patreon__title", {},
+          early.image ? el("img.patreon__img", { src: ROOT + early.image, alt: "", width: 56, height: 56, loading: "lazy" }) : el("span.patreon__img.patreon__img--soon", { "aria-hidden": "true" }, "?"),
+          el("div", {}, el("h4", {}, early.name || "Next mod"), el("small.muted", {}, early.name ? "Out now for patrons" : "In the works"))),
+        el("p.muted", {}, early.blurb || "Patrons get it first. It goes free for everyone later."),
+        el("a.btn.btn--primary.btn--sm", { href: early.post || pat.url, target: "_blank", rel: "noopener" }, early.name ? "Get it early on Patreon" : "Follow on Patreon")));
+      if (freeMod) {
+        out.push(el("article.patreon__card.patreon__card--free", {},
+          el("span.patreon__tag.patreon__tag--free", {}, "Free now"),
+          el("div.patreon__title", {}, modIcon(freeMod),
+            el("div", {}, el("h4", {}, freeMod.title), el("small.muted", {}, `${fmtNum(freeMod.downloads)} downloads`))),
+          el("p.muted", {}, pat.free.note || freeMod.description),
+          el("div.patreon__links", {},
+            el("a.btn.btn--ghost.btn--sm", { href: freeMod.curseforge, target: "_blank", rel: "noopener" }, "CurseForge"),
+            freeMod.modrinth ? el("a.btn.btn--ghost.btn--sm", { href: freeMod.modrinth, target: "_blank", rel: "noopener" }, "Modrinth") : null)));
+      }
+      return out;
+    };
+    boxes.forEach((box) => {
+      const list = cards();
+      box.classList.toggle("is-single", list.length === 1);
+      box.replaceChildren(...list);
+    });
+  }
+
   /* ───────────────────────── easter egg ───────────────────────── */
   /** Five quick clicks on the hero duck swap in the rare light-blue duck (and back). */
   function easterEgg() {
@@ -692,6 +749,7 @@
     kofiButton();
     easterEgg();
     renderMods();
+    renderPatreon();
 
     // Loaded by <script> tags in index.html (not fetch), so the site also works from file://.
     const exported = window.VIDEOS || null;
@@ -703,6 +761,7 @@
     if (updated) $$("[data-updated]").forEach((x) => (x.textContent = `Stats updated ${fmtDate(updated.slice(0, 10))}`));
 
     renderReadout();
+    renderGoal();
     renderLatest();
     renderRecommended();
     renderRoulette();

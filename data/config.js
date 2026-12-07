@@ -21,6 +21,9 @@ window.SITE = {
     // (.github/workflows/stats.yml). Find it at youtube.com/account_advanced.
     channelId: "", // TODO
     url: "https://www.youtube.com/@BlueDuckYT",
+    // Subscriber goal bar: shows the first goal above the current count, and
+    // moves on to the next one by itself once it's passed.
+    goals: [15000, 25000, 50000, 100000],
     // Hand-picked videos for the "Recommended" row. Use the ID from the video URL
     // (youtube.com/watch?v=THIS_PART). Title/blurb are optional overrides.
     // Leave empty to show your 4 most-viewed long-form videos.
@@ -65,8 +68,17 @@ window.SITE = {
   },
 
   // ── Patreon ───────────────────────────────────────────────
-  // Used by the "Mods from my challenge videos" box on Home and Mods.
-  patreon: { url: "https://www.patreon.com/blueduckmods" },
+  // The "New mods land on Patreon first" panel on Home and Mods.
+  //   early: the next mod, out early for patrons. Leave `name` empty for a
+  //          "next mod in the works" teaser. `post` = link to its Patreon post.
+  //   free:  the latest mod that's now free for everyone: its CurseForge slug
+  //          (the end of its CurseForge URL, e.g. "the-outer-end"). Icon,
+  //          downloads and links come from the mod list. Empty hides the card.
+  patreon: {
+    url: "https://www.patreon.com/blueduckmods",
+    early: { name: "", blurb: "", image: "", post: "" },
+    free: { slug: "", note: "" },
+  },
 
   // ── Tips ──────────────────────────────────────────────────
   // `url` is a small link in every page's footer (empty hides it).
