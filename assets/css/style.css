@@ -673,3 +673,26 @@ button.social { text-align: left; width: 100%; }
 .project__shot { display: block; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 0 50px -18px rgba(111, 216, 255, 0.45); transition: transform .3s; }
 .project__shot:hover { transform: translateY(-3px); }
 .project__shot img { display: block; width: 100%; height: auto; }
+
+/* Download pop-up (pay what you want) */
+.btn[aria-disabled="true"] { cursor: default; }
+.btn[aria-disabled="true"]:hover { transform: none; }
+.btn svg + span { margin-left: 2px; }
+.dl { padding: 0; border: 0; background: transparent; color: var(--text); max-width: min(520px, calc(100vw - 32px)); width: 100%; }
+.dl::backdrop { background: rgba(3, 6, 18, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dl[open] .dl__box { animation: dl-in .25s ease; }
+@keyframes dl-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.dl__box { position: relative; display: grid; justify-items: center; text-align: center; gap: 10px; padding: 34px 30px 28px; border-radius: var(--radius); border: 1px solid var(--line-strong); background: linear-gradient(180deg, #102056, #0a1438); box-shadow: 0 0 80px -10px rgba(63, 140, 255, 0.55), var(--shadow); }
+.dl__x { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 24px; cursor: pointer; }
+.dl__x:hover { color: var(--text); background: rgba(111, 216, 255, 0.1); }
+.dl__ring { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; border: 3px dashed rgba(63, 140, 255, 0.85); box-shadow: 0 0 0 6px rgba(63, 140, 255, 0.12); margin-bottom: 6px; }
+.dl__ring svg { width: 30px; height: 30px; fill: var(--cyan); }
+.dl__title { margin: 0; font: 600 20px/1.2 var(--font-display); letter-spacing: .18em; text-transform: uppercase; }
+.dl__meta { margin: 0; font-size: 12px; letter-spacing: .1em; color: var(--cyan); }
+.dl__text { margin: 4px 0 6px; color: var(--muted); line-height: 1.6; max-width: 40ch; }
+.dl__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
+.dl__actions .btn { flex: 1 1 180px; justify-content: center; }
+.dl__actions .btn svg { width: 16px; height: 16px; }
+.dl__fine { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; max-width: 42ch; }
+.dl__done { margin: 6px 0 0; font-size: 14px; color: var(--text); }
+.dl__done a { color: var(--cyan); }

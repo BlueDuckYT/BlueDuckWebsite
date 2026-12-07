@@ -40,7 +40,15 @@ Products load live from Fourthwall's Storefront API using `shop.storefrontToken`
 
 ## AirToTV page and search engines
 
-`airtotv/index.html` is written for search: all its text is plain HTML, with a descriptive title, meta description, a link-preview image (`assets/img/airtotv/og.jpg`) and structured data (app info + FAQ) in its `<head>`. If you change the FAQ, change the matching JSON-LD block too. When there's a download, set `url` on the AirToTV project in `data/config.js` and swap the "Download coming soon" button on the page for a real link.
+`airtotv/index.html` is written for search: all its text is plain HTML, with a descriptive title, meta description, a link-preview image (`assets/img/airtotv/og.jpg`) and structured data (app info + FAQ) in its `<head>`. If you change the FAQ, change the matching JSON-LD block too. ### Releasing AirToTV (pay what you want)
+
+The Download button opens a pop-up with **Download free** and **Support & download**. Both start the download; the second also opens your tip page in a new tab. The site never handles payments.
+
+1. Make a GitHub release (in the AirToTV repo, or this one) and attach the installer. Copy the installer's download link.
+2. Make a free [Ko-fi](https://ko-fi.com) page and connect Stripe and/or PayPal so it can take payments.
+3. In `data/config.js`, on the AirToTV project, set `download` to the installer link and `support` to your Ko-fi link. Bump `version` when you release a new one.
+
+Until `download` is set, the button says "Download coming soon". Leave `support` empty and the button just downloads, with no pop-up. At release, also update the "When can I download AirToTV?" answer on the page (in both the FAQ and the JSON-LD block).
 
 `sitemap.xml` lists every page. To get indexed faster, add the site in [Google Search Console](https://search.google.com/search-console) and submit `https://blueduckyt.github.io/BlueDuckWebsite/sitemap.xml`. Moving to a custom domain? Update the full URLs in each page's `<head>` and in the sitemap.
 

@@ -119,10 +119,11 @@
           <li>Apple TV</li><li>Roku</li><li>Fire TV</li><li>Google TV</li><li>Samsung</li>
         </ul>
         <div class="att-hero__actions">
-          <span class="btn btn--primary" aria-disabled="true">Download coming soon</span>
+          <a class="btn btn--primary" data-download aria-disabled="true">Download coming soon</a>
           <a class="btn btn--ghost" href="#how">See how it works</a>
         </div>
-        <p class="att-hero__note muted">In development. Release news goes out on <a data-href="youtube.url" href="https://www.youtube.com/@BlueDuckYT" target="_blank" rel="noopener">YouTube</a> and <a href="../#contact" data-goto="#contact">Discord</a> first.</p>
+        <p class="att-hero__note muted" data-when="released" hidden>Free for Windows. Pay what you want if you'd like to support it.</p>
+        <p class="att-hero__note muted" data-when="prerelease">In development. Release news goes out on <a data-href="youtube.url" href="https://www.youtube.com/@BlueDuckYT" target="_blank" rel="noopener">YouTube</a> and <a href="../#contact" data-goto="#contact">Discord</a> first.</p>
       </div>
       <figure class="shot shot--hero">
         <img src="../assets/img/airtotv/live-1600.webp"
@@ -323,7 +324,16 @@
 
     <!-- ───────── CTA ───────── -->
     <section class="section">
-      <div class="panel panel--hud kit__cta">
+      <div class="panel panel--hud kit__cta" data-when="released" hidden>
+        <div>
+          <h2>Try AirToTV</h2>
+          <p class="muted">Free for Windows. If it earns a spot on your PC, you can chip in whatever you like.</p>
+        </div>
+        <div class="att-cta__actions">
+          <a class="btn btn--primary" data-download aria-disabled="true">Download coming soon</a>
+        </div>
+      </div>
+      <div class="panel panel--hud kit__cta" data-when="prerelease">
         <div>
           <h2>Want it first?</h2>
           <p class="muted">AirToTV is still in development. Follow along to hear the moment it's ready.</p>

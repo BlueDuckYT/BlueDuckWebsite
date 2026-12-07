@@ -427,6 +427,68 @@
       .catch(() => fallback("Couldn't load products right now."));
   }
 
+  /* ───────────────────────── download (pay what you want) ───────────────────────── */
+  const DL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3zM4 19h16v2H4z"/></svg>';
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+
+  /** Download buttons ([data-download]) open a pop-up: download free, or support and download. */
+  function renderDownload() {
+    const buttons = $$("[data-download]");
+    if (!buttons.length) return;
+    const app = (S.projects || []).find((p) => p.name === (document.body.dataset.app || "AirToTV")) || {};
+    const released = !!app.download;
+    $$("[data-when]").forEach((n) => (n.hidden = (n.dataset.when === "released") !== released));
+    if (!released) return; // buttons keep their "coming soon" text
+
+    const start = () => {
+      const a = el("a", { href: app.download, download: "" });
+      document.body.append(a); a.click(); a.remove();
+    };
+    const close = () => dlg.close();
+    const done = el("p.dl__done", { hidden: true }, "Your download should start in a moment. If it doesn't, ",
+      el("a", { href: app.download }, "click here"), ".");
+    const choose = (support) => {
+      if (support) window.open(app.support, "_blank", "noopener");
+      start();
+      done.hidden = false;
+      $$(".dl__actions, .dl__fine", dlg).forEach((n) => (n.hidden = true));
+      thanks.textContent = support ? "Thank you for supporting AirToTV!" : "Enjoy AirToTV!";
+    };
+    const thanks = el("p.dl__text", {}, `${app.name} is free. If it's useful to you, you can chip in whatever you like. Your download starts either way.`);
+    const dlg = el("dialog.dl", { "aria-labelledby": "dl-title" },
+      el("div.dl__box", {},
+        el("button.dl__x", { "aria-label": "Close", type: "button" }, "×"),
+        el("div.dl__ring", { html: DL_ICON }),
+        el("h2.dl__title", { id: "dl-title" }, `Download ${app.name}`),
+        el("p.dl__meta.mono", {}, [app.version && `v${app.version}`, app.platform].filter(Boolean).join(" · ")),
+        thanks,
+        el("div.dl__actions", {},
+          el("button.btn.btn--ghost", { type: "button", "data-choice": "free" }, "Download free"),
+          app.support ? el("button.btn.btn--primary", { type: "button", "data-choice": "support", html: HEART + "<span>Support &amp; download</span>" }) : null),
+        app.support ? el("p.dl__fine.muted", {}, `Pay what you want. Payments are handled securely by ${app.supportName || "the payment provider"}; this site never sees your card.`) : null,
+        done));
+    document.body.append(dlg);
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg || e.target.closest(".dl__x")) return close();
+      const c = e.target.closest("[data-choice]");
+      if (c) choose(c.dataset.choice === "support");
+    });
+    dlg.addEventListener("close", () => { done.hidden = true; $$(".dl__actions, .dl__fine", dlg).forEach((n) => (n.hidden = false)); thanks.textContent = `${app.name} is free. If it's useful to you, you can chip in whatever you like. Your download starts either way.`; });
+
+    buttons.forEach((b) => {
+      b.removeAttribute("aria-disabled");
+      b.setAttribute("role", "button");
+      b.href = app.download;
+      b.setAttribute("download", "");
+      b.innerHTML = DL_ICON + `<span>Download ${app.name}</span>`;
+      b.addEventListener("click", (e) => {
+        if (!app.support) return; // nothing to ask: let the link download
+        e.preventDefault();
+        if (typeof dlg.showModal === "function") dlg.showModal(); else start();
+      });
+    });
+  }
+
   /* ───────────────────────── projects ───────────────────────── */
   function renderProjects() {
     const wrap = $("[data-projects]");
@@ -588,6 +650,7 @@
     renderShop();
     renderSocials();
     renderProjects();
+    renderDownload();
     renderMods();
 
     // Loaded by <script> tags in index.html (not fetch), so the site also works from file://.
