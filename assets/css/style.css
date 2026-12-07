@@ -376,7 +376,7 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 @keyframes wave { 0% { width: 10px; height: 10px; opacity: .9; } 100% { width: 70%; height: 110%; opacity: 0; } }
 
 /* ─────────── Socials ─────────── */
-.socials { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.socials { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .social {
   display: flex; align-items: center; gap: 14px; padding: 16px 18px; text-decoration: none;
   border-radius: var(--radius-sm); background: var(--panel); border: 1px solid var(--line);
@@ -703,3 +703,9 @@ button.social { text-align: left; width: 100%; }
 @media print {
   [id^="kofi-widget-overlay"], .floatingchat-container-wrap, .floatingchat-container-wrap-mobi, .floating-chat-kofi-popup-iframe { display: none !important; }
 }
+
+/* Patreon box (Home and Mods) */
+.patreon { margin-top: 28px; }
+.patreon .hud-label { margin: 0 0 8px; }
+.patreon h2 { margin-top: 0; }
+.patreon p.muted { margin: 0; max-width: 60ch; }

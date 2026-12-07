@@ -64,6 +64,10 @@ window.SITE = {
     collection: "all", // which Fourthwall collection to show
   },
 
+  // ── Patreon ───────────────────────────────────────────────
+  // Used by the "Mods from my challenge videos" box on Home and Mods.
+  patreon: { url: "https://www.patreon.com/blueduckmods" },
+
   // ── Tips ──────────────────────────────────────────────────
   // `url` is a small link in every page's footer (empty hides it).
   // `floating` adds Ko-fi's floating "Support me" button to every page;
@@ -108,6 +112,7 @@ window.SITE = {
     { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/blueduckmods/", handle: "@BlueDuckMods" },
     { label: "Modrinth", icon: "modrinth", url: "https://modrinth.com/user/BlueDuckYT", handle: "BlueDuckYT" },
     { label: "CurseForge", icon: "curseforge", url: "https://www.curseforge.com/members/blueduck/projects", handle: "blueduck" },
+    { label: "Patreon", icon: "patreon", url: "https://www.patreon.com/blueduckmods", handle: "blueduckmods" },
     { label: "GitHub", icon: "github", url: "https://github.com/BlueDuckYT", handle: "BlueDuckYT" },
   ],
 
