@@ -4,31 +4,31 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Blue Duck</title>
-  <meta name="description" content="Blue Duck: Minecraft videos, mods like Compound V and The Outer End, side projects, and a media kit." />
+  <meta name="description" content="Blue Duck: Minecraft videos, mods like Compound V and The Outer End, merch, and a media kit." />
   <meta name="theme-color" content="#070b1f" />
   <!-- Link previews need full URLs. Update these if you move to a custom domain. -->
   <link rel="canonical" href="https://blueduckyt.github.io/BlueDuckWebsite/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://blueduckyt.github.io/BlueDuckWebsite/" />
   <meta property="og:title" content="Blue Duck" />
-  <meta property="og:description" content="Minecraft videos, mods, and the occasional side project." />
+  <meta property="og:description" content="Blue Duck: Minecraft videos, mods like Compound V and The Outer End, merch, and a media kit." />
   <meta property="og:image" content="https://blueduckyt.github.io/BlueDuckWebsite/assets/img/duck.png" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=dev" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=dev" />
 
-  <script src="data/config.js?v=dev"></script>
-  <script src="data/videos.js?v=dev"></script>
-  <script src="data/stats.js?v=dev"></script>
-  <script src="data/mods.js?v=dev"></script>
-  <script src="assets/js/main.js?v=dev" defer></script>
+  <script src="./data/config.js?v=dev"></script>
+  <script src="./data/videos.js?v=dev"></script>
+  <script src="./data/stats.js?v=dev"></script>
+  <script src="./data/mods.js?v=dev"></script>
+  <script src="./assets/js/main.js?v=dev" defer></script>
 </head>
-<body>
+<body data-page="home" data-root="./">
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="bg" aria-hidden="true">
@@ -37,27 +37,10 @@
     <div class="bg__glow"></div>
   </div>
 
-  <!-- ─────────────── NAV ─────────────── -->
-  <header class="nav">
-    <a class="nav__brand" href="#top">
-      <img src="assets/img/favicon.png" alt="" width="32" height="32" />
-      <span>BLUE<b>DUCK</b></span>
-    </a>
-    <nav class="nav__links" aria-label="Sections">
-      <a href="#videos">Videos</a>
-      <a href="#mods">Mods</a>
-      <a href="#projects">Projects</a>
-      <a href="#socials">Socials</a>
-      <a href="#media-kit">Media kit</a>
-      <a href="#contact" class="nav__cta">Contact</a>
-    </nav>
-    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
-  </header>
+  <!-- Menu and footer are filled in by assets/js/main.js, shared by every page. -->
+  <header class="nav" data-nav></header>
 
   <main id="main">
-    <!-- ─────────────── HERO ─────────────── -->
     <section class="hero" id="top">
       <div class="hero__copy">
         <p class="hud-label"><span class="dot"></span> <span data-greeting>Online</span> · all systems quacking</p>
@@ -68,7 +51,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             Watch the latest
           </a>
-          <a class="btn btn--ghost" href="#mods">Browse mods</a>
+          <a class="btn btn--ghost" href="mods/" data-goto="mods/">Browse mods</a>
         </div>
 
         <dl class="readout" aria-label="Quick stats">
@@ -102,15 +85,13 @@
       </div>
     </section>
 
-    <!-- ─────────────── VIDEOS ─────────────── -->
     <section class="section" id="videos">
       <header class="section__head">
         <p class="hud-label">01 // Videos</p>
         <h2>Latest from the channel</h2>
         <a class="link-arrow" data-href="youtube.url" href="#">Visit channel</a>
       </header>
-
-      <div class="videos">
+      <div class="videos videos--home">
         <article class="panel panel--hud latest">
           <div class="panel__bar">
             <span class="hud-label"><span class="dot dot--live"></span> Latest upload</span>
@@ -119,97 +100,69 @@
           <div class="player" data-latest-player></div>
           <h3 class="latest__title" data-latest-title></h3>
         </article>
-
-        <article class="panel panel--hud roulette">
-          <div class="panel__bar">
-            <span class="hud-label">Video roulette</span>
-            <span class="mono muted" data-roulette-count></span>
-          </div>
-          <p class="muted">Can't pick? Let the duck decide. It spins through the back catalogue of full videos and lands on something random.</p>
-          <div class="roulette__window" data-roulette-window>
-            <div class="roulette__reel" data-roulette-reel></div>
-            <span class="roulette__marker"></span>
-          </div>
-          <button class="btn btn--primary btn--block" data-roulette-spin>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg>
-            Spin
-          </button>
-          <div class="roulette__result" data-roulette-result hidden></div>
-        </article>
+        <div class="rail rail--stack" data-recommended data-limit="3"></div>
       </div>
-
-      <div class="subhead">
-        <h3>Recommended</h3>
-        <p class="muted">Good places to start.</p>
+      <div class="see-more">
+        <a class="btn btn--ghost" href="videos/" data-goto="videos/">See more videos <span aria-hidden="true">→</span></a>
       </div>
-      <div class="rail" data-recommended></div>
     </section>
 
-    <!-- ─────────────── MODS ─────────────── -->
     <section class="section" id="mods">
       <header class="section__head">
         <p class="hud-label">02 // Mods</p>
         <h2>Minecraft mods</h2>
         <p class="section__note"><span class="mono" data-mod-total>—</span> downloads and counting</p>
-        <a class="link-arrow" data-mods-profile href="#" target="_blank" rel="noopener">CurseForge profile</a>
       </header>
-      <div class="mods" data-mods></div>
+      <div class="mods" data-mods data-limit="3"></div>
+      <div class="see-more">
+        <a class="btn btn--ghost" href="mods/" data-goto="mods/"><span>See all <span data-mod-count></span> mods</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
-    <!-- ─────────────── PROJECTS ─────────────── -->
+    <section class="section" id="shop">
+      <header class="section__head">
+        <p class="hud-label">03 // Shop</p>
+        <h2>Merch</h2>
+        <a class="link-arrow" data-shop-link href="#" target="_blank" rel="noopener">Full store</a>
+      </header>
+      <div class="shop" data-shop data-limit="3"></div>
+      <div class="see-more">
+        <a class="btn btn--ghost" href="shop/" data-goto="shop/">See the shop <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <section class="section" id="projects">
       <header class="section__head">
-        <p class="hud-label">03 // Side projects</p>
+        <p class="hud-label">04 // Side projects</p>
         <h2>Things I'm building</h2>
       </header>
       <div class="projects" data-projects></div>
     </section>
 
-    <!-- ─────────────── SOCIALS ─────────────── -->
+    <section class="section" id="media-kit">
+      <header class="section__head">
+        <p class="hud-label">05 // Media kit</p>
+        <h2>Working together</h2>
+      </header>
+      <p class="section__lead muted" data-bind="mediaKit.pitch"></p>
+      <div class="kit__stats" data-kit-stats data-limit="4"></div>
+      <div class="see-more">
+        <a class="btn btn--ghost" href="media-kit/" data-goto="media-kit/">See the full media kit <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <section class="section" id="socials">
       <header class="section__head">
-        <p class="hud-label">04 // Socials</p>
+        <p class="hud-label">06 // Socials</p>
         <h2>Find me everywhere</h2>
       </header>
       <div class="socials" data-socials></div>
     </section>
 
-    <!-- ─────────────── MEDIA KIT ─────────────── -->
-    <section class="section" id="media-kit">
-      <header class="section__head">
-        <p class="hud-label">05 // Media kit</p>
-        <h2>Working together</h2>
-        <button class="link-arrow" data-print>Save as PDF</button>
-      </header>
-
-      <div class="kit">
-        <div class="kit__intro panel">
-          <img src="assets/img/duck.webp" alt="Blue Duck mascot" width="614" height="585" />
-          <div>
-            <h3>Blue Duck</h3>
-            <p data-bind="mediaKit.pitch"></p>
-            <ul class="kit__offers" data-offers></ul>
-          </div>
-        </div>
-
-        <div class="kit__stats" data-kit-stats></div>
-
-        <div class="kit__row">
-          <div class="panel kit__audience" data-audience-wrap>
-            <h4 class="hud-label">Audience</h4>
-            <dl data-audience></dl>
-          </div>
-        </div>
-
-        <p class="kit__stamp mono muted" data-kit-stamp></p>
-      </div>
-    </section>
-
-    <!-- ─────────────── CONTACT ─────────────── -->
     <section class="section" id="contact">
       <div class="contact panel panel--hud">
         <div>
-          <p class="hud-label">06 // Contact</p>
+          <p class="hud-label">Contact</p>
           <h2>Say hi</h2>
           <p class="muted">The fastest way to reach me is a Discord DM. For business, mention it in your first message so it doesn't get lost.</p>
         </div>
@@ -228,10 +181,7 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <p>© <span data-year></span> Blue Duck. Not affiliated with Mojang or Microsoft.</p>
-    <p class="mono muted">Stats via YouTube &amp; Modrinth · <span data-updated>not yet synced</span></p>
-  </footer>
+  <footer class="footer" data-footer></footer>
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 </body>

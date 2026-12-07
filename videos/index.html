@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Videos · Blue Duck</title>
+  <meta name="description" content="The latest Blue Duck video, recommended picks, and a video roulette." />
+  <meta name="theme-color" content="#070b1f" />
+  <!-- Link previews need full URLs. Update these if you move to a custom domain. -->
+  <link rel="canonical" href="https://blueduckyt.github.io/BlueDuckWebsite/videos/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://blueduckyt.github.io/BlueDuckWebsite/videos/" />
+  <meta property="og:title" content="Videos · Blue Duck" />
+  <meta property="og:description" content="The latest Blue Duck video, recommended picks, and a video roulette." />
+  <meta property="og:image" content="https://blueduckyt.github.io/BlueDuckWebsite/assets/img/duck.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=dev" />
+
+  <script src="../data/config.js?v=dev"></script>
+  <script src="../data/videos.js?v=dev"></script>
+  <script src="../data/stats.js?v=dev"></script>
+  <script src="../data/mods.js?v=dev"></script>
+  <script src="../assets/js/main.js?v=dev" defer></script>
+</head>
+<body data-page="videos" data-root="../">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="bg" aria-hidden="true">
+    <div class="bg__space"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__glow"></div>
+  </div>
+
+  <!-- Menu and footer are filled in by assets/js/main.js, shared by every page. -->
+  <header class="nav" data-nav></header>
+
+  <main id="main">
+    <header class="page-head">
+      <p class="hud-label">Videos</p>
+      <h1>Videos</h1>
+      <p class="lead">The newest upload, a few favourites, and a roulette for when you can't decide.</p>
+      <a class="link-arrow" data-href="youtube.url" href="#">Visit the channel</a>
+    </header>
+
+    <section class="section section--first">
+      <div class="videos">
+        <article class="panel panel--hud latest">
+          <div class="panel__bar">
+            <span class="hud-label"><span class="dot dot--live"></span> Latest upload</span>
+            <span class="mono muted" data-latest-date></span>
+          </div>
+          <div class="player" data-latest-player></div>
+          <h3 class="latest__title" data-latest-title></h3>
+        </article>
+        <article class="panel panel--hud roulette">
+          <div class="panel__bar">
+            <span class="hud-label">Video roulette</span>
+            <span class="mono muted" data-roulette-count></span>
+          </div>
+          <p class="muted">Can't pick? Let the duck decide. It spins through the back catalogue of full videos and lands on something random.</p>
+          <div class="roulette__window" data-roulette-window>
+            <div class="roulette__reel" data-roulette-reel></div>
+            <span class="roulette__marker"></span>
+          </div>
+          <button class="btn btn--primary btn--block" data-roulette-spin>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg>
+            Spin
+          </button>
+          <div class="roulette__result" data-roulette-result hidden></div>
+        </article>
+      </div>
+      <div class="subhead">
+        <h2>Recommended</h2>
+        <p class="muted">Good places to start.</p>
+      </div>
+      <div class="rail" data-recommended></div>
+    </section>
+  </main>
+
+  <footer class="footer" data-footer></footer>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

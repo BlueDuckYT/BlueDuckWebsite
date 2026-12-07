@@ -54,6 +54,16 @@ window.SITE = {
     },
   },
 
+  // ── Shop (Fourthwall) ─────────────────────────────────────
+  // Products load live from Fourthwall's Storefront API. The storefront token is
+  // public and read-only by design (Fourthwall: Settings → For Developers →
+  // Storefront API). Never put the private Open API username/password here.
+  shop: {
+    url: "https://blue-duck-shop.fourthwall.com",
+    storefrontToken: "ptkn_30fc5e85-6e6e-4039-a667-32242e57755a",
+    collection: "all", // which Fourthwall collection to show
+  },
+
   // ── Side projects ─────────────────────────────────────────
   projects: [
     {

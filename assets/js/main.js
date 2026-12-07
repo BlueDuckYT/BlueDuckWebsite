@@ -54,6 +54,17 @@
   /* ───────────────────────── data ───────────────────────── */
   const state = { videos: [], summary: null, live: null, modDownloads: null };
 
+  // Multi-page helpers. Each page's <body> has data-page and data-root ("./" or "../").
+  const PAGE = document.body.dataset.page || "home";
+  const ROOT = document.body.dataset.root || "./";
+  /** URL of another page, e.g. pageUrl("shop/"). Opened from disk, folders need index.html. */
+  const pageUrl = (path = "") => {
+    const [p, hash = ""] = path.split("#");
+    const file = fromDisk && (p === "" || p.endsWith("/")) ? p + "index.html" : p;
+    return ROOT + file + (hash ? "#" + hash : "");
+  };
+  const limitOf = (node, fallback = Infinity) => Number(node?.dataset.limit) || fallback;
+
   function mergeVideos(exported = [], synced = []) {
     const byId = new Map(exported.map((v) => [v.id, v]));
     for (const v of synced) byId.set(v.id, { ...byId.get(v.id), ...v });
@@ -67,13 +78,17 @@
       const v = get(S, n.dataset.href);
       if (v) { n.href = v; n.target = "_blank"; n.rel = "noopener"; } else n.classList.add("is-disabled");
     });
-    $("[data-year]").textContent = new Date().getFullYear();
+    $$("[data-goto]").forEach((a) => (a.href = pageUrl(a.dataset.goto)));
+    const year = $("[data-year]");
+    if (year) year.textContent = new Date().getFullYear();
+    const greet = $("[data-greeting]");
     const h = new Date().getHours();
-    $("[data-greeting]").textContent = h < 5 ? "Up late" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    if (greet) greet.textContent = h < 5 ? "Up late" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
   }
 
   function buildTicks() {
     const g = $(".reactor__rings .ticks");
+    if (!g) return;
     const ns = "http://www.w3.org/2000/svg";
     for (let i = 0; i < 72; i++) {
       const a = (i / 72) * Math.PI * 2, long = i % 6 === 0;
@@ -86,23 +101,36 @@
     }
   }
 
-  function nav() {
-    const bar = $(".nav"), btn = $(".nav__toggle");
-    btn.addEventListener("click", () => {
-      const open = bar.classList.toggle("is-open");
-      btn.setAttribute("aria-expanded", open);
-    });
-    $$(".nav__links a").forEach((a) => a.addEventListener("click", () => { bar.classList.remove("is-open"); btn.setAttribute("aria-expanded", false); }));
+  const NAV = [
+    ["videos/", "Videos", "videos"],
+    ["mods/", "Mods", "mods"],
+    ["shop/", "Shop", "shop"],
+    ["media-kit/", "Media kit", "media-kit"],
+  ];
 
-    const links = new Map($$(".nav__links a").map((a) => [a.getAttribute("href").slice(1), a]));
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        links.forEach((a) => a.classList.remove("is-active"));
-        links.get(e.target.id)?.classList.add("is-active");
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    $$("main section[id]").forEach((s) => io.observe(s));
+  /** Shared header and footer, injected into every page. */
+  function chrome() {
+    const bar = $("[data-nav]");
+    if (bar) {
+      const toggle = el("button.nav__toggle", { "aria-label": "Open menu", "aria-expanded": "false" }, el("span"), el("span"));
+      const links = el("nav.nav__links", { "aria-label": "Pages" },
+        NAV.map(([path, label, key]) => el(`a${key === PAGE ? ".is-active" : ""}`, { href: pageUrl(path), "aria-current": key === PAGE ? "page" : null }, label)),
+        el("a.nav__cta", { href: PAGE === "home" ? "#contact" : pageUrl("#contact") }, "Contact"));
+      bar.replaceChildren(
+        el("a.nav__brand", { href: pageUrl(""), "aria-label": "Blue Duck home" },
+          el("img", { src: ROOT + "assets/img/favicon.png", alt: "", width: 32, height: 32 }),
+          el("span", { html: "BLUE<b>DUCK</b>" })),
+        links, toggle);
+      const close = () => { bar.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); };
+      toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", bar.classList.toggle("is-open")));
+      $$("a", links).forEach((a) => a.addEventListener("click", close));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    }
+    const foot = $("[data-footer]");
+    if (foot) foot.replaceChildren(
+      el("p", {}, `© ${new Date().getFullYear()} Blue Duck. Not affiliated with Mojang or Microsoft.`),
+      el("nav.footer__links", { "aria-label": "Footer" }, el("a", { href: pageUrl("") }, "Home"), NAV.map(([path, label]) => el("a", { href: pageUrl(path) }, label))),
+      el("p.mono.muted", {}, el("span", { "data-updated": "" }, "")));
   }
 
   function reveal() {
@@ -110,7 +138,7 @@
       if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
     }), { rootMargin: "0px 0px -8% 0px" });
     state.revealed = true;
-    $$(".section__head, .panel, .vcard, .social, .stat").forEach((n) => {
+    $$(".section__head, .panel, .vcard, .social, .stat, .product").forEach((n) => {
       if (n.classList.contains("reveal")) return;
       n.classList.add("reveal");
       io.observe(n);
@@ -142,6 +170,7 @@
 
   function renderLatest() {
     const box = $("[data-latest-player]");
+    if (!box) return;
     const latestLong = state.videos.find((v) => !v.short);
     const latestShort = state.videos.find((v) => v.short);
     if (!latestLong && !latestShort) {
@@ -185,6 +214,7 @@
 
   function renderRecommended() {
     const rail = $("[data-recommended]");
+    if (!rail) return;
     const byId = new Map(state.videos.map((v) => [v.id, v]));
     let picks = (S.youtube?.recommended || []).map((r) => ({ ...byId.get(r.id), ...r }));
     if (!picks.length) picks = [...state.videos].filter((v) => !v.short).sort((a, b) => b.views - a.views).slice(0, 4);
@@ -192,11 +222,12 @@
       rail.append(el("p.empty", { html: "Add video IDs to <code>youtube.recommended</code> in <code>data/config.js</code>." }));
       return;
     }
-    picks.forEach((v) => rail.append(videoCard(v)));
+    picks.slice(0, limitOf(rail)).forEach((v) => rail.append(videoCard(v)));
   }
 
   function renderRoulette() {
     const reel = $("[data-roulette-reel]");
+    if (!reel) return;
     const spinBtn = $("[data-roulette-spin]");
     const result = $("[data-roulette-result]");
     // Long-form videos only; Shorts stay out of the roulette.
@@ -289,7 +320,13 @@
 
   function drawMods(projects) {
     const wrap = $("[data-mods]");
+    if (!wrap) {
+      const { totalDownloads } = modCfg();
+      setModTotal(totalDownloads || projects.reduce((n, p) => n + (p.downloads || 0), 0), 0);
+      return;
+    }
     const { featured = [], hide = [], minDownloads = 0, totalDownloads } = modCfg();
+    const total = totalDownloads || projects.reduce((n, p) => n + (p.downloads || 0), 0);
     const shown = projects
       .filter((p) => !hide.includes(p.slug) && (p.downloads || 0) >= minDownloads)
       .sort((a, b) => b.downloads - a.downloads);
@@ -298,19 +335,20 @@
       return;
     }
     const top = featured.map((slug) => shown.find((p) => p.slug === slug)).filter(Boolean);
-    const others = shown.filter((p) => !top.includes(p));
+    const others = shown.filter((p) => !top.includes(p)).slice(0, limitOf(wrap));
     wrap.replaceChildren(
       top.length ? el("div.mods__featured", {}, top.map((p) => modCard(p, true))) : "",
       el("div.mods__grid", {}, others.map((p) => modCard(p, false)))
     );
     // Headline total covers every mod, including the ones too small to show.
-    setModTotal(totalDownloads || projects.reduce((n, p) => n + (p.downloads || 0), 0), shown.length);
+    setModTotal(total, shown.length);
+    $$("[data-mod-count]").forEach((x) => (x.textContent = shown.length));
     if (state.revealed) reveal();
   }
 
   function renderMods() {
     const author = window.MODS?.author;
-    const link = $("[data-mods-profile]");
+    const link = $("[data-mods-profile]") || el("a");
     const profile = author?.curseforge ? `${author.curseforge}/projects` : (S.socials || []).find((x) => x.icon === "curseforge")?.url;
     if (profile) link.href = profile; else link.classList.add("is-disabled");
 
@@ -340,9 +378,58 @@
     renderKitStats();
   }
 
+  /* ───────────────────────── shop ───────────────────────── */
+  const money = (p) => p && new Intl.NumberFormat("en", { style: "currency", currency: p.currency || "USD" }).format(p.value);
+  // Product descriptions arrive as HTML; keep only their text.
+  const plainText = (html = "") => new DOMParser().parseFromString(html, "text/html").body.textContent.trim();
+
+  function productCard(p, shopUrl) {
+    const prices = p.variants.map((v) => v.unitPrice?.value).filter((n) => n != null);
+    const v = p.variants[0] || {};
+    const from = prices.length > 1 && Math.min(...prices) !== Math.max(...prices);
+    const price = money({ value: Math.min(...prices), currency: v.unitPrice?.currency });
+    const soldOut = p.state?.type === "SOLD_OUT" || p.variants.every((x) => x.stock?.type === "SOLD_OUT" || x.stock?.inStock === 0);
+    const url = `${shopUrl}/products/${p.slug}`;
+    const [img1, img2] = p.images || [];
+    return el("article.panel.product", {},
+      el("a.product__media", { href: url, target: "_blank", rel: "noopener", "aria-label": p.name },
+        img1 ? el("img.product__img", { src: img1.url, alt: "", loading: "lazy", width: img1.width, height: img1.height }) : el("span.product__ph", {}, p.name[0]),
+        img2 ? el("img.product__img.product__img--alt", { src: img2.url, alt: "", loading: "lazy", width: img2.width, height: img2.height }) : null,
+        soldOut ? el("span.product__badge", {}, "Sold out") : v.compareAtPrice ? el("span.product__badge", {}, "Sale") : null),
+      el("div.product__body", {},
+        el("h3", {}, p.name),
+        el("p.product__price", {}, from ? `From ${price}` : price,
+          v.compareAtPrice && !from ? el("s.muted", {}, " " + money(v.compareAtPrice)) : null),
+        el("p.product__desc.muted", {}, plainText(p.description)),
+        el("a.btn.btn--primary.btn--block", { href: url, target: "_blank", rel: "noopener" }, soldOut ? "View item" : "Buy now"))
+    );
+  }
+
+  function renderShop() {
+    const wrap = $("[data-shop]");
+    if (!wrap) return;
+    const { url: shopUrl, storefrontToken: token, collection = "all" } = S.shop || {};
+    $$("[data-shop-link]").forEach((a) => { if (shopUrl) a.href = shopUrl; });
+    const fallback = (msg) => wrap.replaceChildren(el("p.empty", {}, msg, " ",
+      shopUrl ? el("a.link-arrow", { href: shopUrl, target: "_blank", rel: "noopener" }, "Visit the store") : null));
+    if (!token) return fallback("The shop is opening soon.");
+    wrap.replaceChildren(...Array.from({ length: Math.min(limitOf(wrap, 3), 3) }, () => el("div.panel.product.product--loading")));
+    fetch(`https://storefront-api.fourthwall.com/v1/collections/${collection}/products?storefront_token=${encodeURIComponent(token)}&size=50`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(({ results = [] }) => {
+        const items = results.filter((p) => p.state?.type !== "HIDDEN" && p.access?.type !== "HIDDEN").slice(0, limitOf(wrap));
+        if (!items.length) return fallback("New merch is on the way.");
+        wrap.replaceChildren(...items.map((p) => productCard(p, shopUrl)));
+        $$("[data-shop-count]").forEach((x) => (x.textContent = results.length));
+        if (state.revealed) reveal();
+      })
+      .catch(() => fallback("Couldn't load products right now."));
+  }
+
   /* ───────────────────────── projects ───────────────────────── */
   function renderProjects() {
     const wrap = $("[data-projects]");
+    if (!wrap) return;
     (S.projects || []).forEach((p) => {
       const text = el("div.project__text", {},
         p.status && el("span.project__badge", {}, p.status),
@@ -375,6 +462,7 @@
 
   function renderSocials() {
     const wrap = $("[data-socials]");
+    if (!wrap) return;
     (S.socials || []).forEach((s) => {
       const sub = s.url ? (s.handle || s.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : s.handle || "Coming soon";
       const copyable = !s.url && s.handle;
@@ -392,6 +480,7 @@
 
   /* ───────────────────────── media kit ───────────────────────── */
   function renderKit() {
+    if (!$("[data-offers]")) { renderKitStats(); return; }
     $("[data-offers]").append(...(S.mediaKit?.offers || []).map((o) => el("li", {}, o)));
 
     // Audience: hand-entered facts if given, otherwise a snapshot from the export.
@@ -399,7 +488,7 @@
     let facts = S.mediaKit?.audience || [];
     const sm = state.summary;
     if (!facts.length && sm) {
-      $("[data-audience-wrap] h4").textContent = "Channel snapshot · 12 mo";
+      $("[data-audience-wrap] .hud-label").textContent = "Channel snapshot · 12 mo";
       facts = [
         { label: "Engaged views", value: fmtNum(sm.engagedViews) },
         { label: "Best video", value: `${fmtNum(Math.max(...state.videos.map((v) => v.views || 0)))} views` },
@@ -439,7 +528,7 @@
       if (subscriberCount()) tiles.push(["Subscribers gained", "+" + fmtNum(sm.subscribersGained), "Last 12 months"]);
       tiles.push(["Uploads", `${sm.uploads}`, `${sm.longUploads} videos · ${sm.shortUploads} Shorts, 12 mo`]);
     }
-    box.replaceChildren(...tiles.slice(0, 8).map(([label, value, note]) =>
+    box.replaceChildren(...tiles.slice(0, limitOf(box, 8)).map(([label, value, note]) =>
       el("dl.panel.stat", {}, el("dt", {}, label), el("dd", {}, value), el("small", {}, note))));
   }
 
@@ -459,9 +548,9 @@
     else if (sm) set("subscribers", "New subs · 12 mo", "+" + fmtNum(sm.subscribersGained));
 
     // Hero tag beside the duck
-    const tag = $("[data-subs-tag]");
+    const tag = $("[data-subs-tag]") || el("b");
     if (subs) tag.textContent = fmtNum(subs);
-    else if (sm) { $("[data-subs-label]").textContent = "NEW SUBS"; tag.textContent = "+" + fmtNum(sm.subscribersGained); }
+    else if (sm && $("[data-subs-label]")) { $("[data-subs-label]").textContent = "NEW SUBS"; tag.textContent = "+" + fmtNum(sm.subscribersGained); }
     if (live?.views) set("views", "Channel views", fmtNum(live.views));
     else if (sm) set("views", "Views · 12 mo", fmtNum(sm.views));
   }
@@ -470,6 +559,7 @@
   function contact() {
     const handle = S.contact?.discord;
     const btn = $("[data-copy-discord]");
+    if (!btn) return;
     btn.addEventListener("click", () => {
       copy(handle, "Discord username");
       const label = $("[data-copy-label]");
@@ -486,10 +576,11 @@
 
   /* ───────────────────────── boot ───────────────────────── */
   function boot() {
+    chrome();
     bindText();
     buildTicks();
-    nav();
     contact();
+    renderShop();
     renderSocials();
     renderProjects();
     renderMods();
@@ -501,7 +592,7 @@
     state.live = synced?.youtube || null;
     state.videos = mergeVideos(exported?.videos, synced?.videos);
     const updated = synced?.generated || exported?.imported;
-    if (updated) $("[data-updated]").textContent = `updated ${fmtDate(updated.slice(0, 10))}`;
+    if (updated) $$("[data-updated]").forEach((x) => (x.textContent = `Stats updated ${fmtDate(updated.slice(0, 10))}`));
 
     renderReadout();
     renderLatest();

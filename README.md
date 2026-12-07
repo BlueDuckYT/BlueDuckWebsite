@@ -13,6 +13,8 @@ Opened from disk, videos open on YouTube instead of playing inline (YouTube bloc
 | `data/stats.js` | Newest uploads and live channel totals, refreshed daily by GitHub Actions. |
 | `data/mods.js` | Snapshot of every mod on your CurseForge profile, refreshed daily. |
 | `assets/` | CSS, JS and images. |
+| `index.html` | Home page: a short version of every section, each with a "See more" button. |
+| `videos/`, `mods/`, `shop/`, `media-kit/` | The full pages. The menu and footer come from `assets/js/main.js`, so they're the same everywhere. |
 
 ## Updating stats
 
@@ -32,9 +34,13 @@ Keep the folder's original name: the date range in it labels the media-kit figur
 
 **Mods**: every mod on the CurseForge profile shows automatically, with CurseForge download counts (Modrinth downloads aren't counted). CurseForge has no keyless API, so the data comes from [ModPackIndex](https://www.modpackindex.com), which mirrors it: `modpackIndexAuthor` in the config picks the author. Mods under `mods.minDownloads` (50,000) are hidden. Counts refresh live in the browser, with `data/mods.js` as the fallback.
 
+## Shop
+
+Products load live from Fourthwall's Storefront API using `shop.storefrontToken` in the config. That token is public and read-only by design. Never put the private Open API username/password in this repo. Checkout happens on Fourthwall.
+
 ## Hosting on GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys the site. It publishes only `index.html`, `404.html`, `assets/` and `data/`; scripts and docs stay out.
+The workflow in `.github/workflows/pages.yml` deploys the site. It publishes only the pages, `assets/` and `data/`; scripts and docs stay out.
 
 One-time setup:
 
