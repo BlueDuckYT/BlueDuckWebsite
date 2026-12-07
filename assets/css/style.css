@@ -709,3 +709,11 @@ button.social { text-align: left; width: 100%; }
 .patreon .hud-label { margin: 0 0 8px; }
 .patreon h2 { margin-top: 0; }
 .patreon p.muted { margin: 0; max-width: 60ch; }
+
+/* Discord server invite (Contact) */
+.contact__server { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-decoration: none; color: var(--text); padding: 14px 20px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: rgba(8, 13, 36, 0.6); transition: border-color .2s, background .2s; }
+.contact__server:hover { border-color: var(--cyan); background: rgba(111, 216, 255, 0.08); }
+.contact__server span:first-child { display: grid; gap: 2px; }
+.contact__server small { font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.contact__server strong { font-size: 17px; }
+.contact__go { color: var(--cyan); font-size: 20px; }

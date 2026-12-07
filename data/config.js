@@ -106,7 +106,7 @@ window.SITE = {
   // `icon` is a Simple Icons slug (simpleicons.org). Unknown slugs fall back to a letter.
   socials: [
     { label: "YouTube", icon: "youtube", url: "https://www.youtube.com/@BlueDuckYT", handle: "@BlueDuckYT" },
-    { label: "Discord", icon: "discord", url: "", handle: "_blue_duck_" },
+    { label: "Discord", icon: "discord", url: "https://discord.gg/XQ3Bs7F", handle: "Join the server" },
     { label: "Twitch", icon: "twitch", url: "https://www.twitch.tv/blueduckyt", handle: "blueduckyt" },
     { label: "TikTok", icon: "tiktok", url: "https://www.tiktok.com/@blueduckmods", handle: "@BlueDuckMods" },
     { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/blueduckmods/", handle: "@BlueDuckMods" },
@@ -119,6 +119,7 @@ window.SITE = {
   // ── Contact ───────────────────────────────────────────────
   contact: {
     discord: "_blue_duck_",
+    discordInvite: "https://discord.gg/XQ3Bs7F", // set the invite to never expire in Discord
     email: "", // optional business email; leave "" to hide
   },
 
