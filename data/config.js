@@ -69,8 +69,10 @@ window.SITE = {
     {
       name: "AirToTV",
       status: "In development", // shown as a badge
-      blurb: "TODO: one or two sentences on what AirToTV does and who it's for.",
-      url: "",
+      blurb: "Cast your PC screen and sound to Apple TV, Roku, Fire TV, Google TV and Samsung smart TVs. Pick a TV, press Engage.",
+      page: "airtotv/", // this site's page about it
+      image: "assets/img/airtotv/live-800.webp", // screenshot on the home card
+      url: "", // download or project link, once there is one
       repo: "",
       featured: true,
     },

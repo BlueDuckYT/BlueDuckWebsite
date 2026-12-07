@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AirToTV: Cast Your PC Screen to Apple TV, Roku, Fire TV &amp; Google TV</title>
+  <meta name="description" content="AirToTV mirrors your Windows PC's screen and sound to Apple TV, Roku, Fire TV, Google TV and Samsung smart TVs. Pick a TV, press Engage. Hardware encoding up to 4K." />
+  <meta name="theme-color" content="#070b1f" />
+  <!-- Link previews need full URLs. Update these if you move to a custom domain. -->
+  <link rel="canonical" href="https://blueduckyt.github.io/BlueDuckWebsite/airtotv/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Blue Duck" />
+  <meta property="og:url" content="https://blueduckyt.github.io/BlueDuckWebsite/airtotv/" />
+  <meta property="og:title" content="AirToTV: cast your PC screen to any TV" />
+  <meta property="og:description" content="Send your PC's screen and sound to Apple TV, Roku, Fire TV, Google TV and Samsung smart TVs. Hardware encoding up to 4K." />
+  <meta property="og:image" content="https://blueduckyt.github.io/BlueDuckWebsite/assets/img/airtotv/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="769" />
+  <meta property="og:image:alt" content="The AirToTV dashboard relaying a PC screen live to an Apple TV" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=dev" />
+  <link rel="preload" as="image" href="../assets/img/airtotv/live-1600.webp" imagesrcset="../assets/img/airtotv/live-800.webp 800w, ../assets/img/airtotv/live-1600.webp 1600w" imagesizes="(max-width: 980px) 100vw, 640px" />
+
+  <script src="../data/config.js?v=dev"></script>
+  <script src="../data/stats.js?v=dev"></script>
+  <script src="../assets/js/main.js?v=dev" defer></script>
+
+  <!-- Structured data: what the app is, plus the FAQ below. Keep them in step with the page text. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AirToTV",
+        "alternateName": "AirToTV Display Relay System",
+        "description": "AirToTV mirrors a Windows PC's screen and sound to Apple TV, Roku, Fire TV, Google TV and Samsung smart TVs, with hardware encoding up to 4K.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows",
+        "softwareVersion": "0.1.0",
+        "url": "https://blueduckyt.github.io/BlueDuckWebsite/airtotv/",
+        "image": "https://blueduckyt.github.io/BlueDuckWebsite/assets/img/airtotv/og.jpg",
+        "screenshot": [
+          "https://blueduckyt.github.io/BlueDuckWebsite/assets/img/airtotv/dashboard-1600.webp",
+          "https://blueduckyt.github.io/BlueDuckWebsite/assets/img/airtotv/live-1600.webp"
+        ],
+        "featureList": [
+          "Mirror to Apple TV over AirPlay",
+          "Mirror to Google TV over Chromecast",
+          "Mirror to Roku and Fire TV",
+          "720p, 1080p, 1440p or 4K at 30 or 60 fps",
+          "NVIDIA NVENC, AMD AMF or x264 encoding",
+          "Sends system audio with volume and lip-sync controls",
+          "Choose which monitor to share"
+        ],
+        "author": { "@type": "Person", "name": "Blue Duck", "url": "https://blueduckyt.github.io/BlueDuckWebsite/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Blue Duck", "item": "https://blueduckyt.github.io/BlueDuckWebsite/" },
+          { "@type": "ListItem", "position": 2, "name": "AirToTV", "item": "https://blueduckyt.github.io/BlueDuckWebsite/airtotv/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What is AirToTV?",
+            "acceptedAnswer": { "@type": "Answer", "text": "AirToTV is a Windows app that sends your PC's screen and sound to a TV on the same network. You pick a TV, press Engage, and your desktop shows up on the big screen." } },
+          { "@type": "Question", "name": "Which TVs does AirToTV work with?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Apple TV (over AirPlay), Google TV (over Chromecast), Roku, Amazon Fire TV and Samsung smart TVs. AirToTV scans your network and lists every TV it finds." } },
+          { "@type": "Question", "name": "Does AirToTV send sound as well as video?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose which audio device to capture, set the volume on the TV, and nudge the lip sync if sound and picture drift apart." } },
+          { "@type": "Question", "name": "How much delay is there?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A few seconds at the default settings, and AirToTV shows its estimate before you start. That suits videos, slides and streams better than fast games. A smaller buffer lowers the delay; a bigger one makes playback smoother." } },
+          { "@type": "Question", "name": "How do I connect a Fire TV?",
+            "acceptedAnswer": { "@type": "Answer", "text": "On the Fire TV, go to Settings, My Fire TV, Developer options and turn ADB debugging on, then install VLC from the Appstore. The first time you connect, tick Always allow from this computer on the TV and choose OK." } },
+          { "@type": "Question", "name": "Do I need a graphics card?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No, but it helps. AirToTV uses NVIDIA NVENC or AMD AMF hardware encoding when your PC has it, and falls back to x264 software encoding when it doesn't." } },
+          { "@type": "Question", "name": "When can I download AirToTV?",
+            "acceptedAnswer": { "@type": "Answer", "text": "AirToTV is in development (version 0.1.0). Release news goes out on the Blue Duck YouTube channel and Discord first." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="airtotv" data-root="../">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="bg" aria-hidden="true">
+    <div class="bg__space"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__glow"></div>
+  </div>
+
+  <!-- Menu and footer are filled in by assets/js/main.js, shared by every page. -->
+  <header class="nav" data-nav></header>
+
+  <main id="main" class="att">
+    <nav class="crumbs mono" aria-label="Breadcrumb">
+      <a href="../" data-goto="">Blue Duck</a> <span aria-hidden="true">/</span> <span aria-current="page">AirToTV</span>
+    </nav>
+
+    <!-- ───────── Hero ───────── -->
+    <header class="att-hero">
+      <div class="att-hero__copy">
+        <p class="hud-label"><span class="dot"></span> Display relay system · v0.1.0</p>
+        <h1>AirToTV</h1>
+        <p class="att-hero__sub">Cast your PC screen to the TV you already have.</p>
+        <p class="lead">AirToTV sends your Windows desktop and its sound to Apple TV, Roku, Fire TV, Google TV and Samsung smart TVs. No cables and no new hardware: pick a TV and press Engage.</p>
+        <ul class="att-chips" aria-label="Works with">
+          <li>Apple TV</li><li>Roku</li><li>Fire TV</li><li>Google TV</li><li>Samsung</li>
+        </ul>
+        <div class="att-hero__actions">
+          <span class="btn btn--primary" aria-disabled="true">Download coming soon</span>
+          <a class="btn btn--ghost" href="#how">See how it works</a>
+        </div>
+        <p class="att-hero__note muted">In development. Release news goes out on <a data-href="youtube.url" href="https://www.youtube.com/@BlueDuckYT" target="_blank" rel="noopener">YouTube</a> and <a href="../#contact" data-goto="#contact">Discord</a> first.</p>
+      </div>
+      <figure class="shot shot--hero">
+        <img src="../assets/img/airtotv/live-1600.webp"
+             srcset="../assets/img/airtotv/live-800.webp 800w, ../assets/img/airtotv/live-1600.webp 1600w"
+             sizes="(max-width: 980px) 100vw, 640px" width="1600" height="1025"
+             alt="AirToTV live: relaying a PC screen and sound to an Apple TV called Basement at 1080p, 30 fps" fetchpriority="high" />
+      </figure>
+    </header>
+
+    <!-- ───────── Works with ───────── -->
+    <section class="section" id="devices" aria-labelledby="devices-title">
+      <header class="section__head">
+        <p class="hud-label">Works with</p>
+        <h2 id="devices-title">Every TV in the house</h2>
+      </header>
+      <p class="section__lead muted">AirToTV scans your home network and lists every TV it finds, so you don't have to type in addresses. Each one connects the way it already understands.</p>
+      <div class="att-devices">
+        <article class="panel att-device">
+          <h3>Apple TV</h3>
+          <p class="mono att-device__via">via AirPlay</p>
+          <p class="muted">Uses the AirPlay receiver built into every Apple TV. Nothing to install.</p>
+        </article>
+        <article class="panel att-device">
+          <h3>Google TV</h3>
+          <p class="mono att-device__via">via Chromecast</p>
+          <p class="muted">Casts to Google TV and Chromecast devices like any other cast target.</p>
+        </article>
+        <article class="panel att-device">
+          <h3>Roku</h3>
+          <p class="mono att-device__via">pair with a code</p>
+          <p class="muted">Roku TVs and sticks, like the Streaming Stick 4K, pair once with a short code shown on the TV.</p>
+        </article>
+        <article class="panel att-device">
+          <h3>Fire TV</h3>
+          <p class="mono att-device__via">via VLC</p>
+          <p class="muted">Turn on ADB debugging, install VLC from the Appstore, and approve your PC once on the TV.</p>
+        </article>
+        <article class="panel att-device">
+          <h3>Samsung</h3>
+          <p class="mono att-device__via">smart TVs</p>
+          <p class="muted">Samsung smart TVs on your network show up in the list with everything else.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── How it works ───────── -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <header class="section__head">
+        <p class="hud-label">How it works</p>
+        <h2 id="how-title">Three steps to the big screen</h2>
+      </header>
+      <ol class="att-steps">
+        <li class="panel">
+          <span class="att-steps__n mono">01</span>
+          <h3>Pick a TV</h3>
+          <p class="muted">Open AirToTV and choose a TV from the Targets list. Hit refresh to scan again.</p>
+        </li>
+        <li class="panel">
+          <span class="att-steps__n mono">02</span>
+          <h3>Pair it once</h3>
+          <p class="muted">Type the code shown on the TV, or approve your PC on the TV. AirToTV remembers it after that.</p>
+        </li>
+        <li class="panel">
+          <span class="att-steps__n mono">03</span>
+          <h3>Press Engage</h3>
+          <p class="muted">Your screen and sound go live. Press Disengage when you're done.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ───────── Features ───────── -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <header class="section__head">
+        <p class="hud-label">Features</p>
+        <h2 id="features-title">Built for a good picture</h2>
+      </header>
+      <div class="att-features">
+        <article class="panel">
+          <h3>Up to 4K at 60 fps</h3>
+          <p class="muted">Choose 720p, 1080p, 1440p or 4K, at 30 or 60 frames per second, and set the bitrate to suit your Wi-Fi.</p>
+        </article>
+        <article class="panel">
+          <h3>Hardware encoding</h3>
+          <p class="muted">Uses your graphics card's encoder (NVIDIA NVENC or AMD AMF) so your PC stays responsive. No GPU? It falls back to x264.</p>
+        </article>
+        <article class="panel">
+          <h3>Sound comes too</h3>
+          <p class="muted">Capture any audio device, set the volume on the TV, and fix lip sync with a millisecond slider.</p>
+        </article>
+        <article class="panel">
+          <h3>Pick your monitor</h3>
+          <p class="muted">Got more than one display? Choose which one goes to the TV, at its full resolution.</p>
+        </article>
+        <article class="panel">
+          <h3>You choose the trade-off</h3>
+          <p class="muted">The buffer slider goes from snappier to smoother, and the estimated delay is shown before you start.</p>
+        </article>
+        <article class="panel">
+          <h3>Live status at a glance</h3>
+          <p class="muted">Uptime, frame rate, bitrate, dropped frames and TV link, all live. Settings lock while you're live so nothing changes mid-stream.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── Screenshots ───────── -->
+    <section class="section" id="screenshots" aria-labelledby="shots-title">
+      <header class="section__head">
+        <p class="hud-label">Screenshots</p>
+        <h2 id="shots-title">A look inside</h2>
+      </header>
+      <div class="att-gallery">
+        <figure class="shot shot--wide">
+          <a href="../assets/img/airtotv/dashboard-1600.webp" target="_blank" rel="noopener">
+            <img src="../assets/img/airtotv/dashboard-1600.webp" srcset="../assets/img/airtotv/dashboard-800.webp 800w, ../assets/img/airtotv/dashboard-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1130px" width="1600" height="1025" loading="lazy"
+                 alt="AirToTV dashboard on standby with five TVs found, two displays to choose from, and video, audio and latency settings" />
+          </a>
+          <figcaption>Standby: five TVs found, two monitors to choose from, and every setting on one screen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/img/airtotv/pair-code-1600.webp" target="_blank" rel="noopener">
+            <img src="../assets/img/airtotv/pair-code-800.webp" srcset="../assets/img/airtotv/pair-code-800.webp 800w, ../assets/img/airtotv/pair-code-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 560px" width="800" height="513" loading="lazy"
+                 alt="AirToTV pairing window asking for the four-digit code shown on a Roku Streaming Stick 4K" />
+          </a>
+          <figcaption>Pairing a Roku: type the code shown on the TV.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../assets/img/airtotv/pair-firetv-1600.webp" target="_blank" rel="noopener">
+            <img src="../assets/img/airtotv/pair-firetv-800.webp" srcset="../assets/img/airtotv/pair-firetv-800.webp 800w, ../assets/img/airtotv/pair-firetv-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 560px" width="800" height="513" loading="lazy"
+                 alt="AirToTV asking to approve the PC on a Fire TV, with steps to turn on ADB debugging and install VLC" />
+          </a>
+          <figcaption>Pairing a Fire TV: approve the PC once on the TV.</figcaption>
+        </figure>
+        <figure class="shot shot--wide">
+          <a href="../assets/img/airtotv/boot-1600.webp" target="_blank" rel="noopener">
+            <img src="../assets/img/airtotv/boot-1600.webp" srcset="../assets/img/airtotv/boot-800.webp 800w, ../assets/img/airtotv/boot-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1130px" width="1600" height="576" loading="lazy"
+                 alt="AirToTV start-up screen checking FFmpeg, screen capture and video encoders" />
+          </a>
+          <figcaption>Start-up checks FFmpeg, screen capture and your video encoders before anything goes live.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ───────── Specs ───────── -->
+    <section class="section" id="specs" aria-labelledby="specs-title">
+      <header class="section__head">
+        <p class="hud-label">Specs</p>
+        <h2 id="specs-title">The details</h2>
+      </header>
+      <dl class="panel att-specs">
+        <div><dt>Runs on</dt><dd>Windows PCs</dd></div>
+        <div><dt>Sends to</dt><dd>Apple TV, Google TV, Roku, Fire TV, Samsung smart TVs</dd></div>
+        <div><dt>Resolution</dt><dd>720p, 1080p, 1440p, 4K</dd></div>
+        <div><dt>Frame rate</dt><dd>30 or 60 fps</dd></div>
+        <div><dt>Encoders</dt><dd>NVIDIA NVENC, AMD AMF, x264</dd></div>
+        <div><dt>Audio</dt><dd>Any capture device, TV volume, lip-sync offset</dd></div>
+        <div><dt>Delay</dt><dd>A few seconds; adjustable buffer</dd></div>
+        <div><dt>Version</dt><dd>0.1.0, in development</dd></div>
+      </dl>
+    </section>
+
+    <!-- ───────── FAQ ───────── -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <header class="section__head">
+        <p class="hud-label">FAQ</p>
+        <h2 id="faq-title">Questions</h2>
+      </header>
+      <div class="att-faq">
+        <details class="panel" open>
+          <summary>What is AirToTV?</summary>
+          <p>AirToTV is a Windows app that sends your PC's screen and sound to a TV on the same network. You pick a TV, press Engage, and your desktop shows up on the big screen.</p>
+        </details>
+        <details class="panel">
+          <summary>Which TVs does AirToTV work with?</summary>
+          <p>Apple TV (over AirPlay), Google TV (over Chromecast), Roku, Amazon Fire TV and Samsung smart TVs. AirToTV scans your network and lists every TV it finds.</p>
+        </details>
+        <details class="panel">
+          <summary>Does AirToTV send sound as well as video?</summary>
+          <p>Yes. Choose which audio device to capture, set the volume on the TV, and nudge the lip sync if sound and picture drift apart.</p>
+        </details>
+        <details class="panel">
+          <summary>How much delay is there?</summary>
+          <p>A few seconds at the default settings, and AirToTV shows its estimate before you start. That suits videos, slides and streams better than fast games. A smaller buffer lowers the delay; a bigger one makes playback smoother.</p>
+        </details>
+        <details class="panel">
+          <summary>How do I connect a Fire TV?</summary>
+          <p>On the Fire TV, go to Settings › My Fire TV › Developer options and turn ADB debugging on, then install VLC from the Appstore. The first time you connect, tick <em>Always allow from this computer</em> on the TV and choose OK.</p>
+        </details>
+        <details class="panel">
+          <summary>Do I need a graphics card?</summary>
+          <p>No, but it helps. AirToTV uses NVIDIA NVENC or AMD AMF hardware encoding when your PC has it, and falls back to x264 software encoding when it doesn't.</p>
+        </details>
+        <details class="panel">
+          <summary>When can I download AirToTV?</summary>
+          <p>AirToTV is in development (version 0.1.0). Release news goes out on the Blue Duck YouTube channel and Discord first.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ───────── CTA ───────── -->
+    <section class="section">
+      <div class="panel panel--hud kit__cta">
+        <div>
+          <h2>Want it first?</h2>
+          <p class="muted">AirToTV is still in development. Follow along to hear the moment it's ready.</p>
+        </div>
+        <div class="att-cta__actions">
+          <a class="btn btn--primary" data-href="youtube.url" href="https://www.youtube.com/@BlueDuckYT" target="_blank" rel="noopener">Follow on YouTube</a>
+          <a class="btn btn--ghost" href="../#contact" data-goto="#contact">Message on Discord</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-footer></footer>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

@@ -105,6 +105,7 @@
     ["videos/", "Videos", "videos"],
     ["mods/", "Mods", "mods"],
     ["shop/", "Shop", "shop"],
+    ["airtotv/", "AirToTV", "airtotv"],
     ["media-kit/", "Media kit", "media-kit"],
   ];
 
@@ -436,11 +437,15 @@
         el("h3", {}, p.name),
         el("p", {}, p.blurb),
         el("div.project__links", {},
-          p.url ? el("a.btn.btn--primary", { href: p.url, target: "_blank", rel: "noopener" }, "Open project") : el("span.btn.btn--ghost", { "aria-disabled": "true" }, "Link coming soon"),
+          p.page ? el("a.btn.btn--primary", { href: pageUrl(p.page) }, `About ${p.name}`) : null,
+          p.url ? el("a.btn.btn--ghost", { href: p.url, target: "_blank", rel: "noopener" }, "Open project") : p.page ? null : el("span.btn.btn--ghost", { "aria-disabled": "true" }, "Link coming soon"),
           p.repo && el("a.btn.btn--ghost", { href: p.repo, target: "_blank", rel: "noopener" }, "Source")
         )
       );
-      const visual = p.featured
+      const visual = p.image
+        ? el("a.project__shot", { href: p.page ? pageUrl(p.page) : p.url || "#", tabindex: "-1", "aria-hidden": "true" },
+            el("img", { src: ROOT + p.image, alt: "", loading: "lazy", width: 800, height: 513 }))
+        : p.featured
         ? el("div.project__visual", { "aria-hidden": "true" }, el("span.wave"), el("span.wave"), el("span.wave"), el("div.tv"))
         : null;
       wrap.append(el(`article.panel.project${p.featured ? ".project--featured.panel--hud" : ""}`, {}, text, visual));

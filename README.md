@@ -14,7 +14,7 @@ Opened from disk, videos open on YouTube instead of playing inline (YouTube bloc
 | `data/mods.js` | Snapshot of every mod on your CurseForge profile, refreshed daily. |
 | `assets/` | CSS, JS and images. |
 | `index.html` | Home page: a short version of every section, each with a "See more" button. |
-| `videos/`, `mods/`, `shop/`, `media-kit/` | The full pages. The menu and footer come from `assets/js/main.js`, so they're the same everywhere. |
+| `videos/`, `mods/`, `shop/`, `media-kit/`, `airtotv/` | The full pages. The menu and footer come from `assets/js/main.js`, so they're the same everywhere. |
 
 ## Updating stats
 
@@ -37,6 +37,12 @@ Keep the folder's original name: the date range in it labels the media-kit figur
 ## Shop
 
 Products load live from Fourthwall's Storefront API using `shop.storefrontToken` in the config. That token is public and read-only by design. Never put the private Open API username/password in this repo. Checkout happens on Fourthwall.
+
+## AirToTV page and search engines
+
+`airtotv/index.html` is written for search: all its text is plain HTML, with a descriptive title, meta description, a link-preview image (`assets/img/airtotv/og.jpg`) and structured data (app info + FAQ) in its `<head>`. If you change the FAQ, change the matching JSON-LD block too. When there's a download, set `url` on the AirToTV project in `data/config.js` and swap the "Download coming soon" button on the page for a real link.
+
+`sitemap.xml` lists every page. To get indexed faster, add the site in [Google Search Console](https://search.google.com/search-console) and submit `https://blueduckyt.github.io/BlueDuckWebsite/sitemap.xml`. Moving to a custom domain? Update the full URLs in each page's `<head>` and in the sitemap.
 
 ## Hosting on GitHub Pages
 

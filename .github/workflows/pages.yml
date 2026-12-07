@@ -37,7 +37,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html 404.html .nojekyll assets data videos mods shop media-kit _site/
+          cp -r index.html 404.html .nojekyll assets data videos mods shop media-kit airtotv sitemap.xml _site/
           [ -f CNAME ] && cp CNAME _site/ || true
           # Bust browser caches: every deploy gets fresh CSS/JS/data URLs.
           find _site -name "*.html" -exec sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" {} +
