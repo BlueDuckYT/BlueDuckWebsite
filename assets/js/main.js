@@ -444,7 +444,6 @@
       duck.dataset.rare = rare ? "1" : "";
       duck.classList.remove("is-flip"); void duck.offsetWidth; duck.classList.add("is-flip");
       setTimeout(() => (duck.src = ROOT + (rare ? "assets/img/duck.webp" : "assets/img/duck-alt.webp")), 300);
-      toast(rare ? "You found the rare light-blue duck!" : "Back to the classic duck.");
     });
   }
 
