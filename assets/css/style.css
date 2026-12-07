@@ -721,6 +721,7 @@ button.social { text-align: left; width: 100%; }
 .patreon__title h4 { margin: 0; font: 600 19px/1.2 var(--font-display); }
 .patreon__title .mod__icon, .patreon__img { width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0; object-fit: cover; }
 .patreon__img--soon { display: grid; place-items: center; font: 600 24px/1 var(--font-display); color: var(--gold); border: 1px dashed rgba(245, 200, 98, 0.5); background: rgba(245, 200, 98, 0.06); }
+.patreon__img--out { display: grid; place-items: center; font: 600 24px/1 var(--font-display); color: var(--cyan); border: 1px solid var(--line-strong); background: rgba(111, 216, 255, 0.08); }
 .patreon__links { display: flex; flex-wrap: wrap; gap: 10px; }
 .patreon .btn--sm { justify-self: start; }
 .btn--sm { padding: 9px 16px; font-size: 14px; }

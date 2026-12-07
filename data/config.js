@@ -69,15 +69,19 @@ window.SITE = {
 
   // ── Patreon ───────────────────────────────────────────────
   // The "New mods land on Patreon first" panel on Home and Mods.
+  //   show:  false removes the whole panel from Home and Mods.
   //   early: the next mod, out early for patrons. Leave `name` empty for a
-  //          "next mod in the works" teaser. `post` = link to its Patreon post.
-  //   free:  the latest mod that's now free for everyone: its CurseForge slug
-  //          (the end of its CurseForge URL, e.g. "the-outer-end"). Icon,
-  //          downloads and links come from the mod list. Empty hides the card.
+  //          "next mod" teaser. `date` (YYYY-MM-DD) shows "Drops Dec 8" until
+  //          that day, then "Out now for patrons". `post` = its Patreon post.
+  //   free:  the latest released mod. `slug` = the end of its CurseForge URL
+  //          (e.g. "the-outer-end"): icon, downloads and links then come from
+  //          the mod list. Without a slug, `name` + `post` make a simple card
+  //          linking to the Patreon post. All empty hides the card.
   patreon: {
+    show: true,
     url: "https://www.patreon.com/blueduckmods",
-    early: { name: "", blurb: "", image: "", post: "" },
-    free: { slug: "", note: "" },
+    early: { name: "", blurb: "", image: "", post: "", date: "2026-12-08" },
+    free: { slug: "", name: "", note: "", post: "https://www.patreon.com/blueduckmods/posts/176873305" },
   },
 
   // ── Tips ──────────────────────────────────────────────────
