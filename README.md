@@ -48,7 +48,11 @@ The Download button opens a pop-up with **Download free** and **Support & downlo
 2. Make a free [Ko-fi](https://ko-fi.com) page and connect Stripe and/or PayPal so it can take payments.
 3. In `data/config.js`, on the AirToTV project, set `download` to the installer link and `support` to your Ko-fi link. Bump `version` when you release a new one.
 
-Until `download` is set, the button says "Download coming soon". Leave `support` empty and the button just downloads, with no pop-up. At release, also update the "When can I download AirToTV?" answer on the page (in both the FAQ and the JSON-LD block).
+Until `download` is set, the button says "Download coming soon". Leave `support` empty and the button just downloads, with no pop-up.
+
+**Releasing a new version:** `download` uses GitHub's `releases/latest/download/AirToTV-Setup.exe` link, so a new GitHub release with the same file name is picked up automatically. Only the version number needs changing on the site: `version` in `data/config.js`, plus `v0.1.0` / `0.1.0` in `airtotv/index.html` (hero label, specs and the JSON-LD `softwareVersion` and `releaseNotes`).
+
+The installer isn't code-signed, so the page tells people how to get past Windows SmartScreen. Remove those `att-warn` notes (and the matching FAQ entry) if it ever gets signed.
 
 `sitemap.xml` lists every page. To get indexed faster, add the site in [Google Search Console](https://search.google.com/search-console) and submit `https://blueduckyt.github.io/BlueDuckWebsite/sitemap.xml`. Moving to a custom domain? Update the full URLs in each page's `<head>` and in the sitemap.
 

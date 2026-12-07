@@ -82,7 +82,7 @@ window.SITE = {
   projects: [
     {
       name: "AirToTV",
-      status: "In development", // shown as a badge
+      status: "Free · v0.1.0", // shown as a badge
       blurb: "Cast your PC screen and sound to Apple TV, Roku, Fire TV, Google TV and Samsung smart TVs. Pick a TV, press Engage.",
       page: "airtotv/", // this site's page about it
       image: "assets/img/airtotv/live-800.webp", // screenshot on the home card
@@ -92,7 +92,8 @@ window.SITE = {
       // GitHub Releases asset) to switch it on. `support` is the optional
       // pay-what-you-want page (e.g. https://ko-fi.com/yourname); leave it
       // empty and the button just downloads.
-      download: "",
+      download: "https://github.com/BlueDuckYT/AirToTV/releases/latest/download/AirToTV-Setup.exe",
+      releases: "https://github.com/BlueDuckYT/AirToTV/releases",
       support: "https://ko-fi.com/blueduckmods",
       supportName: "Ko-fi", // shown under the buttons: "Payments are handled by …"
       version: "0.1.0",

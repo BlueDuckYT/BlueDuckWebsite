@@ -717,3 +717,9 @@ button.social { text-align: left; width: 100%; }
 .contact__server small { font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .contact__server strong { font-size: 17px; }
 .contact__go { color: var(--cyan); font-size: 20px; }
+
+/* SmartScreen note under the AirToTV download buttons */
+.att-warn { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); padding: 10px 14px; border-radius: var(--radius-sm); border: 1px dashed rgba(245, 200, 98, 0.45); background: rgba(245, 200, 98, 0.06); max-width: 52ch; }
+.att-warn strong { color: var(--gold); font-weight: 600; }
+.kit__cta .att-warn { margin-top: 12px; }
+.att-hero__note a, .att-specs a { color: var(--cyan); }
