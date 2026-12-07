@@ -632,7 +632,7 @@ button.social { text-align: left; width: 100%; }
 .att-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .att-features .panel { padding: 24px; display: grid; gap: 8px; align-content: start; }
 
-.att-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.att-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .att-gallery .shot--wide { grid-column: 1 / -1; }
 
 .att-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; padding: 8px 24px; margin: 0; }
@@ -696,3 +696,10 @@ button.social { text-align: left; width: 100%; }
 .dl__fine { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; max-width: 42ch; }
 .dl__done { margin: 6px 0 0; font-size: 14px; color: var(--text); }
 .dl__done a { color: var(--cyan); }
+
+/* Ko-fi link in the footer */
+.footer__links a.footer__support { color: var(--gold); }
+.footer__links a.footer__support:hover { color: var(--text); }
+@media print {
+  [id^="kofi-widget-overlay"], .floatingchat-container-wrap, .floatingchat-container-wrap-mobi, .floating-chat-kofi-popup-iframe { display: none !important; }
+}

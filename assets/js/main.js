@@ -130,7 +130,8 @@
     const foot = $("[data-footer]");
     if (foot) foot.replaceChildren(
       el("p", {}, `© ${new Date().getFullYear()} Blue Duck. Not affiliated with Mojang or Microsoft.`),
-      el("nav.footer__links", { "aria-label": "Footer" }, el("a", { href: pageUrl("") }, "Home"), NAV.map(([path, label]) => el("a", { href: pageUrl(path) }, label))),
+      el("nav.footer__links", { "aria-label": "Footer" }, el("a", { href: pageUrl("") }, "Home"), NAV.map(([path, label]) => el("a", { href: pageUrl(path) }, label)),
+        S.support?.url ? el("a.footer__support", { href: S.support.url, target: "_blank", rel: "noopener" }, "♥ " + (S.support.label || "Support me")) : null),
       el("p.mono.muted", {}, el("span", { "data-updated": "" }, "")));
   }
 
@@ -427,6 +428,24 @@
       .catch(() => fallback("Couldn't load products right now."));
   }
 
+  /* ───────────────────────── Ko-fi floating button ───────────────────────── */
+  /** Loads Ko-fi's own floating "Support me" widget. If Ko-fi can't be reached, nothing shows. */
+  function kofiButton() {
+    const f = S.support?.floating;
+    if (!f?.kofiName) return;
+    const script = el("script", {
+      src: "https://storage.ko-fi.com/cdn/scripts/overlay-widget.js",
+      async: true,
+      onload: () => window.kofiWidgetOverlay?.draw(f.kofiName, {
+        type: "floating-chat",
+        "floating-chat.donateButton.text": f.text || "Support me",
+        "floating-chat.donateButton.background-color": f.background || "#00b9fe",
+        "floating-chat.donateButton.text-color": f.color || "#fff",
+      }),
+    });
+    document.head.append(script);
+  }
+
   /* ───────────────────────── download (pay what you want) ───────────────────────── */
   const DL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3zM4 19h16v2H4z"/></svg>';
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
@@ -651,6 +670,7 @@
     renderSocials();
     renderProjects();
     renderDownload();
+    kofiButton();
     renderMods();
 
     // Loaded by <script> tags in index.html (not fetch), so the site also works from file://.

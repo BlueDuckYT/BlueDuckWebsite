@@ -64,6 +64,16 @@ window.SITE = {
     collection: "all", // which Fourthwall collection to show
   },
 
+  // ── Tips ──────────────────────────────────────────────────
+  // `url` is a small link in every page's footer (empty hides it).
+  // `floating` adds Ko-fi's floating "Support me" button to every page;
+  // delete it (or set it to null) to turn the button off.
+  support: {
+    label: "Support me on Ko-fi",
+    url: "https://ko-fi.com/blueduckmods",
+    floating: { kofiName: "blueduckmods", text: "Support me", background: "#00b9fe", color: "#fff" },
+  },
+
   // ── Side projects ─────────────────────────────────────────
   projects: [
     {
@@ -79,7 +89,7 @@ window.SITE = {
       // pay-what-you-want page (e.g. https://ko-fi.com/yourname); leave it
       // empty and the button just downloads.
       download: "",
-      support: "",
+      support: "https://ko-fi.com/blueduckmods",
       supportName: "Ko-fi", // shown under the buttons: "Payments are handled by …"
       version: "0.1.0",
       platform: "Windows",
