@@ -81,11 +81,9 @@ window.SITE = {
   socials: [
     { label: "YouTube", icon: "youtube", url: "https://www.youtube.com/@BlueDuckYT", handle: "@BlueDuckYT" },
     { label: "Discord", icon: "discord", url: "", handle: "_blue_duck_" },
-    { label: "Twitch", icon: "twitch", url: "" },
-    { label: "X / Twitter", icon: "x", url: "" },
+    { label: "Twitch", icon: "twitch", url: "https://www.twitch.tv/blueduckyt", handle: "blueduckyt" },
     { label: "TikTok", icon: "tiktok", url: "https://www.tiktok.com/@blueduckmods", handle: "@BlueDuckMods" },
     { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/blueduckmods/", handle: "@BlueDuckMods" },
-    { label: "Bluesky", icon: "bluesky", url: "" },
     { label: "Modrinth", icon: "modrinth", url: "https://modrinth.com/user/BlueDuckYT", handle: "BlueDuckYT" },
     { label: "CurseForge", icon: "curseforge", url: "https://www.curseforge.com/members/blueduck/projects", handle: "blueduck" },
     { label: "GitHub", icon: "github", url: "https://github.com/BlueDuckYT", handle: "BlueDuckYT" },
