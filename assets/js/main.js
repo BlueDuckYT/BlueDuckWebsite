@@ -450,54 +450,9 @@
     });
   }
 
-  /* ───────────────────────── Patreon: early access → free ───────────────────────── */
+  /* ───────────────────────── Patreon panel ───────────────────────── */
   function renderPatreon() {
-    const boxes = $$("[data-patreon-cards]");
-    if (!boxes.length) return;
-    const pat = S.patreon || {};
-    if (pat.show === false) { $$("[data-patreon]").forEach((s) => s.remove()); return; }
-    const early = pat.early || {};
-    const free = pat.free || {};
-    const freeMod = free.slug && (window.MODS?.projects || []).find((m) => m.slug === free.slug);
-    // "Drops Dec 8" before the drop date, "Out now for patrons" from that day on.
-    const drop = /^\d{4}-\d{2}-\d{2}$/.test(early.date || "") ? new Date(early.date + "T00:00:00") : null;
-    const upcoming = drop && Date.now() < drop.getTime();
-    const status = upcoming ? `Drops ${drop.toLocaleDateString("en", { month: "short", day: "numeric" })}`
-      : early.name || drop ? "Out now for patrons" : "In the works";
-    const cards = () => {
-      const out = [];
-      out.push(el("article.patreon__card.patreon__card--early", {},
-        el("span.patreon__tag", {}, "Early access · Patreon"),
-        el("div.patreon__title", {},
-          early.image ? el("img.patreon__img", { src: ROOT + early.image, alt: "", width: 56, height: 56, loading: "lazy" }) : el("span.patreon__img.patreon__img--soon", { "aria-hidden": "true" }, "?"),
-          el("div", {}, el("h4", {}, early.name || "Next mod"), el("small.muted", {}, status))),
-        el("p.muted", {}, early.blurb || "Patrons get it first. It goes free for everyone later."),
-        el("a.btn.btn--primary.btn--sm", { href: early.post || pat.url, target: "_blank", rel: "noopener" }, upcoming ? "Follow on Patreon" : early.name || drop ? "Get it early on Patreon" : "Follow on Patreon")));
-      if (freeMod) {
-        out.push(el("article.patreon__card.patreon__card--free", {},
-          el("span.patreon__tag.patreon__tag--free", {}, "Free now"),
-          el("div.patreon__title", {}, modIcon(freeMod),
-            el("div", {}, el("h4", {}, freeMod.title), el("small.muted", {}, `${fmtNum(freeMod.downloads)} downloads`))),
-          el("p.muted", {}, free.note || freeMod.description),
-          el("div.patreon__links", {},
-            el("a.btn.btn--ghost.btn--sm", { href: freeMod.curseforge, target: "_blank", rel: "noopener" }, "CurseForge"),
-            freeMod.modrinth ? el("a.btn.btn--ghost.btn--sm", { href: freeMod.modrinth, target: "_blank", rel: "noopener" }, "Modrinth") : null,
-            free.post ? el("a.btn.btn--ghost.btn--sm", { href: free.post, target: "_blank", rel: "noopener" }, "Patreon post") : null)));
-      } else if (free.post) {
-        out.push(el("article.patreon__card.patreon__card--free", {},
-          el("span.patreon__tag.patreon__tag--free", {}, "Released"),
-          el("div.patreon__title", {}, el("span.patreon__img.patreon__img--out", { "aria-hidden": "true" }, "✓"),
-            el("div", {}, el("h4", {}, free.name || "Latest release"), el("small.muted", {}, "Out now"))),
-          el("p.muted", {}, free.note || "The newest mod is out. Grab it from the Patreon post."),
-          el("a.btn.btn--ghost.btn--sm", { href: free.post, target: "_blank", rel: "noopener" }, "See the post")));
-      }
-      return out;
-    };
-    boxes.forEach((box) => {
-      const list = cards();
-      box.classList.toggle("is-single", list.length === 1);
-      box.replaceChildren(...list);
-    });
+    if (S.patreon?.show === false) $$("[data-patreon]").forEach((s) => s.remove());
   }
 
   /* ───────────────────────── easter egg ───────────────────────── */

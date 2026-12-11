@@ -704,30 +704,14 @@ button.social { text-align: left; width: 100%; }
   [id^="kofi-widget-overlay"], .floatingchat-container-wrap, .floatingchat-container-wrap-mobi, .floating-chat-kofi-popup-iframe { display: none !important; }
 }
 
-/* Patreon panel (Home and Mods): early access → free */
-.patreon { margin-top: 28px; padding: 26px 28px; display: grid; gap: 22px; background: linear-gradient(120deg, rgba(43, 79, 163, 0.4), rgba(157, 123, 255, 0.16)), var(--panel); }
+/* Patreon panel (Home and Mods) */
+.patreon { margin-top: 28px; padding: 26px 28px; background: linear-gradient(120deg, rgba(43, 79, 163, 0.4), rgba(157, 123, 255, 0.16)), var(--panel); }
 .patreon__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
 .patreon__head .hud-label { margin: 0 0 8px; }
 .patreon__head h3 { margin: 0 0 6px; font-size: 24px; }
 .patreon__head p.muted { margin: 0; max-width: 60ch; }
-.patreon__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.patreon__cards.is-single { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
-.patreon__card { display: grid; gap: 12px; align-content: start; padding: 20px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: rgba(6, 10, 28, 0.55); }
-.patreon__card--early { border-color: rgba(245, 200, 98, 0.35); }
-.patreon__card p.muted { margin: 0; line-height: 1.6; }
-.patreon__tag { justify-self: start; font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; color: var(--gold); border: 1px solid rgba(245, 200, 98, 0.4); background: rgba(245, 200, 98, 0.08); }
-.patreon__tag--free { color: var(--cyan); border-color: var(--line-strong); background: rgba(111, 216, 255, 0.08); }
-.patreon__title { display: flex; align-items: center; gap: 14px; }
-.patreon__title h4 { margin: 0; font: 600 19px/1.2 var(--font-display); }
-.patreon__title .mod__icon, .patreon__img { width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0; object-fit: cover; }
-.patreon__img--soon { display: grid; place-items: center; font: 600 24px/1 var(--font-display); color: var(--gold); border: 1px dashed rgba(245, 200, 98, 0.5); background: rgba(245, 200, 98, 0.06); }
-.patreon__img--out { display: grid; place-items: center; font: 600 24px/1 var(--font-display); color: var(--cyan); border: 1px solid var(--line-strong); background: rgba(111, 216, 255, 0.08); }
-.patreon__links { display: flex; flex-wrap: wrap; gap: 10px; }
-.patreon .btn--sm { justify-self: start; }
-.btn--sm { padding: 9px 16px; font-size: 14px; }
 @media (max-width: 760px) {
   .patreon { padding: 20px; }
-  .patreon__cards { grid-template-columns: 1fr; }
   .patreon__head .btn { width: 100%; justify-content: center; }
 }
 
