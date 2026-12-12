@@ -6,8 +6,8 @@ window.MODS = {
   "curseforge": "https://www.curseforge.com/members/blueduck",
   "modpackIndexId": 24897
  },
- "fetched": "2026-12-11T02:36:55.327Z",
- "totalDownloads": 51014203,
+ "fetched": "2026-12-12T02:28:20.280Z",
+ "totalDownloads": 51014205,
  "projects": [
   {
    "slug": "the-outer-end",
@@ -412,7 +412,7 @@ window.MODS = {
    "slug": "blue-ducks-invisiblock",
    "title": "Blue Duck's Invisiblock",
    "description": "Blocks are invisible until you mine them!",
-   "downloads": 88,
+   "downloads": 90,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/2167/627/256/256/639291809522579473.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/blue-ducks-invisiblock",
    "modrinth": null,
@@ -423,7 +423,7 @@ window.MODS = {
     "1.20.1"
    ],
    "coAuthors": [],
-   "updated": "2026-12-10"
+   "updated": "2026-12-11"
   }
  ]
 };
