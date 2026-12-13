@@ -6,8 +6,8 @@ window.MODS = {
   "curseforge": "https://www.curseforge.com/members/blueduck",
   "modpackIndexId": 24897
  },
- "fetched": "2026-12-12T02:28:20.280Z",
- "totalDownloads": 51014205,
+ "fetched": "2026-12-13T01:10:06.682Z",
+ "totalDownloads": 51014224,
  "projects": [
   {
    "slug": "the-outer-end",
@@ -332,7 +332,7 @@ window.MODS = {
    "slug": "compound-v-gone-viral",
    "title": "Compound V: Gone Viral",
    "description": "Adds the Supe Virus from The Boys to Minecraft",
-   "downloads": 44747,
+   "downloads": 44764,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/1809/538/256/256/639144671328997590.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/compound-v-gone-viral",
    "modrinth": "https://modrinth.com/mod/compound-v-gone-viral",
@@ -412,7 +412,7 @@ window.MODS = {
    "slug": "blue-ducks-invisiblock",
    "title": "Blue Duck's Invisiblock",
    "description": "Blocks are invisible until you mine them!",
-   "downloads": 90,
+   "downloads": 92,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/2167/627/256/256/639291809522579473.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/blue-ducks-invisiblock",
    "modrinth": null,
@@ -423,7 +423,7 @@ window.MODS = {
     "1.20.1"
    ],
    "coAuthors": [],
-   "updated": "2026-12-11"
+   "updated": "2026-12-12"
   }
  ]
 };
