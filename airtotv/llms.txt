@@ -1,0 +1,57 @@
+# AirToTV
+
+> AirToTV is a free Windows app that casts your PC's screen and sound to the TV you already have: Apple TV, Roku, Amazon Fire TV, Google TV and Samsung smart TVs. It finds the TVs on your home network, so you pick one and press Engage. No cables and no new hardware. Made by Blue Duck.
+
+- Website: https://blueduck.fun/airtotv/
+- Download (Windows installer, always the latest version): https://github.com/BlueDuckYT/AirToTV/releases/latest/download/AirToTV-Setup.exe
+- Release notes: https://github.com/BlueDuckYT/AirToTV/releases
+- Current version: 0.1.0
+- Platform: Windows
+- Price: Free. Pay what you want, optionally, through Ko-fi when you download.
+
+## Supported TVs
+
+- Apple TV, over AirPlay. Uses the AirPlay receiver built into every Apple TV; nothing to install.
+- Google TV and Chromecast devices, over Chromecast.
+- Roku TVs and sticks (for example the Streaming Stick 4K). Pair once with a short code shown on the TV.
+- Amazon Fire TV, through VLC. Turn on ADB debugging, install VLC from the Appstore, and approve the PC once on the TV.
+- Samsung smart TVs on the same network.
+
+## How it works
+
+1. Pick a TV: open AirToTV and choose a TV from the Targets list. Refresh to scan the network again.
+2. Pair it once: type the code shown on the TV, or approve your PC on the TV. AirToTV remembers it after that.
+3. Press Engage: your screen and sound go live on the TV. Press Disengage to stop.
+
+## Features
+
+- Resolution: 720p, 1080p, 1440p or 4K, at 30 or 60 frames per second, with an adjustable bitrate.
+- Hardware encoding with NVIDIA NVENC or AMD AMF, so the PC stays responsive. Without a supported graphics card it falls back to x264 software encoding.
+- Audio: capture any audio device, set the volume on the TV, and fix lip sync with a millisecond offset slider.
+- Multiple monitors: choose which display goes to the TV, at its full resolution.
+- Latency: a few seconds at default settings. A buffer slider trades lower delay for smoother playback, and the estimated delay is shown before you start. Best for videos, slides and streams rather than fast games.
+- Live status: uptime, frame rate, bitrate, dropped frames and TV link. Settings lock while streaming.
+- Start-up checks for FFmpeg, screen capture and the available encoders.
+
+## FAQ
+
+### Is AirToTV free?
+Yes. Download it free. You can pay what you want through Ko-fi when you download, if you'd like to support it.
+
+### Does it send sound as well as video?
+Yes. Choose the audio device to capture, set the TV volume, and adjust lip sync if sound and picture drift apart.
+
+### How much delay is there?
+A few seconds at the default settings. A smaller buffer lowers the delay; a bigger one makes playback smoother.
+
+### Do I need a graphics card?
+No, but it helps. AirToTV uses NVIDIA NVENC or AMD AMF when available and falls back to x264 otherwise.
+
+### How do I connect a Fire TV?
+On the Fire TV, go to Settings › My Fire TV › Developer options and turn ADB debugging on, then install VLC from the Appstore. The first time you connect, tick "Always allow from this computer" on the TV and choose OK.
+
+### Why does Windows say "Windows protected your PC"?
+AirToTV is new and isn't code-signed yet, so Windows SmartScreen warns the first time you run the installer. Click "More info", then "Run anyway".
+
+### Is there a Mac or Linux version?
+Not currently. AirToTV runs on Windows.

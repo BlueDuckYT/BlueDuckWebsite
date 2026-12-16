@@ -1,0 +1,45 @@
+# Blue Duck
+
+> Blue Duck (BlueDuckYT) is a creator who makes Minecraft challenge videos and Shorts on YouTube, builds Minecraft mods with more than 50 million downloads on CurseForge and Modrinth, and makes side projects such as AirToTV, a free Windows app that casts a PC's screen and sound to a TV.
+
+This site, blueduck.fun, is Blue Duck's official home. It covers the videos, the mods, the merch shop, the AirToTV app, a media kit for sponsors, and where to find Blue Duck online.
+
+## Products
+
+- [AirToTV](https://blueduck.fun/airtotv/): Free Windows app (pay what you want) that casts your PC's screen and sound to Apple TV, Roku, Fire TV, Google TV and Samsung smart TVs over your home network. Up to 4K at 60 fps with NVIDIA NVENC, AMD AMF or x264 encoding. Full details: [AirToTV for LLMs](https://blueduck.fun/airtotv/llms.txt)
+- [Minecraft mods](https://blueduck.fun/mods/): Free Minecraft mods, more than 50 million downloads in total. Every mod's download is on CurseForge, and most are on Modrinth too.
+- [Shop](https://blueduck.fun/shop/): Official Blue Duck merch, sold through Fourthwall at https://blue-duck-shop.fourthwall.com
+- [Patreon](https://www.patreon.com/blueduckmods): The mods made for Blue Duck's challenge videos are released on Patreon. All other mods are free on CurseForge.
+
+## Minecraft mods
+
+All of these are free. Find them at https://www.curseforge.com/members/blueduck/projects and https://modrinth.com/user/BlueDuckYT
+
+- [The Outer End](https://www.curseforge.com/minecraft/mc-mods/the-outer-end): End expansion that improves the End dimension with new biomes, mobs and structures. Over 23 million downloads. Made with LudoCrypt and GiantLuigi4.
+- ['Dustrial Decor](https://www.curseforge.com/minecraft/mc-mods/dustrial-decor): Industrial-looking decoration blocks for builds. Over 17 million downloads.
+- [Blighted Beasts](https://www.curseforge.com/minecraft/mc-mods/blighted-beasts): New Sculk-themed mobs for the Deep Dark.
+- [Jellyfishing](https://www.curseforge.com/minecraft/mc-mods/jellyfishing): Jellyfishing and a set of SpongeBob-themed content. [More Jellyfish](https://www.curseforge.com/minecraft/mc-mods/more-jellyfish) adds extra jellyfish to it.
+- [Integrated Lucky Blocks](https://www.curseforge.com/minecraft/mc-mods/integrated-lucky-blocks): Lucky Blocks with built-in integrations with other mods.
+- [Compound V](https://www.curseforge.com/minecraft/mc-mods/compound-v): Adds Compound V from The Boys. Sequel: [Compound V: Gone Viral](https://www.curseforge.com/minecraft/mc-mods/compound-v-gone-viral), which adds the Supe Virus.
+- [Jolly Boxes](https://www.curseforge.com/minecraft/mc-mods/jolly-boxes): Upgradeable Christmas presents with varying rewards.
+- [Tidbits - Villagers, Discs, and More!](https://www.curseforge.com/minecraft/mc-mods/tidbits-villagers-discs-and-more): Vanilla+ additions including villager professions, ores and biome-based music discs.
+- [Bleak & Barren](https://www.curseforge.com/minecraft/mc-mods/bleak-barren): Polluted and destroyed biomes with a post-apocalyptic theme.
+- [Vouniern's Turrets](https://www.curseforge.com/minecraft/mc-mods/vounierns-turrets): Turrets to defend your base.
+
+## Videos
+
+- [Videos](https://blueduck.fun/videos/): The latest Blue Duck videos and Shorts.
+- [YouTube channel](https://www.youtube.com/@BlueDuckYT): Minecraft challenge videos and Shorts, many built around Blue Duck's own mods.
+
+## Contact and community
+
+- [Discord server](https://discord.gg/XQ3Bs7F): The Blue Duck community. Discord username: _blue_duck_
+- [Media kit](https://blueduck.fun/media-kit/): Audience and channel stats for brands and sponsors.
+- [Support on Ko-fi](https://ko-fi.com/blueduckmods): One-off tips that support Blue Duck's work.
+
+## Optional
+
+- [Twitch](https://www.twitch.tv/blueduckyt)
+- [TikTok](https://www.tiktok.com/@blueduckmods)
+- [Instagram](https://www.instagram.com/blueduckmods/)
+- [GitHub](https://github.com/BlueDuckYT)

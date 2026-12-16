@@ -6,8 +6,8 @@
   <title>Lost in the End · Blue Duck</title>
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#070b1f" />
-  <!-- Absolute paths so this works at any depth. Update "/BlueDuckWebsite/" if you add a custom domain. -->
-  <base href="/BlueDuckWebsite/" />
+  <!-- Absolute paths so this works at any depth: "/" on blueduck.fun, "/BlueDuckWebsite/" on the old github.io address. -->
+  <script>document.write('<base href="' + (location.hostname.endsWith("github.io") ? "/BlueDuckWebsite/" : "/") + '" />');</script>
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=dev" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
