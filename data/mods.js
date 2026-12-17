@@ -6,7 +6,7 @@ window.MODS = {
   "curseforge": "https://www.curseforge.com/members/blueduck",
   "modpackIndexId": 24897
  },
- "fetched": "2026-12-16T19:26:59.112Z",
+ "fetched": "2026-12-17T15:48:38.451Z",
  "totalDownloads": 51156900,
  "projects": [
   {
