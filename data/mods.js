@@ -6,14 +6,14 @@ window.MODS = {
   "curseforge": "https://www.curseforge.com/members/blueduck",
   "modpackIndexId": 24897
  },
- "fetched": "2026-12-20T15:14:53.744Z",
- "totalDownloads": 51158696,
+ "fetched": "2026-12-21T18:55:42.446Z",
+ "totalDownloads": 51294611,
  "projects": [
   {
    "slug": "the-outer-end",
    "title": "The Outer End",
    "description": "An End Expansion mod that improves the lackluster End Dimension",
-   "downloads": 23485569,
+   "downloads": 23532951,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/368/157/256/256/637535965708497439.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/the-outer-end",
    "modrinth": "https://modrinth.com/mod/the-outer-end",
@@ -33,39 +33,47 @@ window.MODS = {
     "LudoCrypt",
     "GiantLuigi4"
    ],
-   "updated": "2026-12-14"
+   "updated": "2026-12-21"
   },
   {
    "slug": "dustrial-decor",
    "title": "'Dustrial Decor",
    "description": "This small mod adds some industrial-looking blocks you can use to decorate your builds.",
-   "downloads": 17078311,
+   "downloads": 17115233,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/428/333/256/256/637661362780230840.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/dustrial-decor",
    "modrinth": "https://modrinth.com/mod/dustrial-decor-forge",
    "categories": [
-    "Industrial Craft",
-    "Cosmetic"
+    "Armor, Tools, and Weapons",
+    "Cosmetic",
+    "Redstone"
    ],
    "gameVersions": [
+    "1.15.2",
+    "1.16.1",
+    "1.16",
+    "1.16.3",
+    "1.16.2",
+    "1.16.4",
+    "1.16.5",
     "1.18",
     "1.18.1",
     "1.18.2",
-    "1.19",
-    "1.19.1",
-    "1.19.2"
+    "1.19.2",
+    "1.19.3",
+    "1.20",
+    "1.20.1"
    ],
    "coAuthors": [
-    "wdspc123",
-    "slomax907"
+    "wdspc123"
    ],
-   "updated": "2026-12-14"
+   "updated": "2026-12-21"
   },
   {
    "slug": "blighted-beasts",
    "title": "Blighted Beasts",
    "description": "Adds new Sculk-themed mobs to the Deep Dark",
-   "downloads": 3293524,
+   "downloads": 3319420,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/1040/796/256/256/638566847133299381.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/blighted-beasts",
    "modrinth": "https://modrinth.com/mod/blighted-beasts",
@@ -77,13 +85,13 @@ window.MODS = {
     "1.20.1"
    ],
    "coAuthors": [],
-   "updated": "2026-12-14"
+   "updated": "2026-12-21"
   },
   {
    "slug": "jellyfishing",
    "title": "Jellyfishing",
    "description": "Adds Jellyfishing and a bunch of Spongebob-themed stuff to the game",
-   "downloads": 3096160,
+   "downloads": 3106632,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/315/154/256/256/637414791308042648.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/jellyfishing",
    "modrinth": "https://modrinth.com/mod/jellyfishing",
@@ -106,13 +114,13 @@ window.MODS = {
     "StevePlayzz_",
     "JustoPlayzz_"
    ],
-   "updated": "2026-12-14"
+   "updated": "2026-12-21"
   },
   {
    "slug": "integrated-lucky-blocks",
    "title": "Integrated Lucky Blocks",
    "description": "A new spin on Lucky Blocks with built-in integrations with other mods",
-   "downloads": 1200662,
+   "downloads": 1207602,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/1246/489/256/256/638814069186216680_animated.gif",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/integrated-lucky-blocks",
    "modrinth": "https://modrinth.com/mod/integrated-lucky-blocks",
@@ -123,13 +131,13 @@ window.MODS = {
     "1.20.1"
    ],
    "coAuthors": [],
-   "updated": "2026-12-14"
+   "updated": "2026-12-21"
   },
   {
    "slug": "more-jellyfish",
    "title": "More Jellyfish",
    "description": "Adds a variety of new Jellyfish to Jellyfishing",
-   "downloads": 793576,
+   "downloads": 794483,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/315/216/256/256/637414944626576705.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/more-jellyfish",
    "modrinth": "https://modrinth.com/mod/more-jellyfish",
@@ -145,13 +153,13 @@ window.MODS = {
     "1.20.1"
    ],
    "coAuthors": [],
-   "updated": "2026-12-14"
+   "updated": "2026-12-21"
   },
   {
    "slug": "jolly-boxes",
    "title": "Jolly Boxes",
    "description": "Adds upgradeable Christmas Presents with varying rewards",
-   "downloads": 565418,
+   "downloads": 569297,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/318/407/256/256/637424757955079103.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/jolly-boxes",
    "modrinth": "https://modrinth.com/mod/jolly-boxes",
@@ -177,7 +185,7 @@ window.MODS = {
    "slug": "tidbits-villagers-discs-and-more",
    "title": "Tidbits - Villagers, Discs, and More!",
    "description": "A collection of miscellaneous Vanilla+ features including Villager Professions, ores for vanilla resources, and biome-based music discs!",
-   "downloads": 556976,
+   "downloads": 557221,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/428/369/256/256/637661447320057428.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/tidbits",
    "modrinth": null,
@@ -193,13 +201,13 @@ window.MODS = {
     "1.20.1"
    ],
    "coAuthors": [],
-   "updated": "2026-12-14"
+   "updated": "2026-12-21"
   },
   {
    "slug": "compound-v",
    "title": "Compound V",
    "description": "Adds Compound V from The Boys",
-   "downloads": 332886,
+   "downloads": 333819,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/1031/876/256/256/638554749108999472.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/compound-v",
    "modrinth": "https://modrinth.com/mod/compound-v",
@@ -212,13 +220,13 @@ window.MODS = {
     "1.20.1"
    ],
    "coAuthors": [],
-   "updated": "2026-12-07"
+   "updated": "2026-12-21"
   },
   {
    "slug": "bleak-barren",
    "title": "Bleak & Barren",
    "description": "Adds polluted and destroyed biomes to fit a post-apocalyptic theme",
-   "downloads": 252959,
+   "downloads": 254628,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/1206/472/256/256/638784624543720351_animated.gif",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/bleak-barren",
    "modrinth": null,
@@ -230,13 +238,13 @@ window.MODS = {
     "1.20.1"
    ],
    "coAuthors": [],
-   "updated": "2026-12-14"
+   "updated": "2026-12-21"
   },
   {
    "slug": "vounierns-turrets",
    "title": "Vouniern's Turrets",
    "description": "Adds unique turrets to the game to defend your base!",
-   "downloads": 208621,
+   "downloads": 208980,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/1077/321/256/256/638615330875347412.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/vounierns-turrets",
    "modrinth": null,
@@ -253,13 +261,13 @@ window.MODS = {
    "coAuthors": [
     "Vouniern"
    ],
-   "updated": "2026-12-14"
+   "updated": "2026-12-21"
   },
   {
    "slug": "mystical-pumpkins",
    "title": "Mystical Pumpkins",
    "description": "Adds new magical pumpkins with special abilities",
-   "downloads": 125358,
+   "downloads": 125381,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/304/781/256/256/637378585023000689.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/mystical-pumpkins",
    "modrinth": null,
@@ -278,7 +286,7 @@ window.MODS = {
    "slug": "pumpkin-spice-everything",
    "title": "Pumpkin Spice Everything",
    "description": "Adds a Pumpkin Spice flavor of everything!",
-   "downloads": 56954,
+   "downloads": 56998,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/303/333/256/256/637371819846233057.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/pumpkin-spice-everything",
    "modrinth": null,
@@ -297,13 +305,13 @@ window.MODS = {
     "1.16.5"
    ],
    "coAuthors": [],
-   "updated": "2026-12-14"
+   "updated": "2026-12-21"
   },
   {
    "slug": "christmas-wish-in-a-bottle",
    "title": "Christmas Wish in a Bottle",
    "description": "Adds the ability to send Christmas wishes up to Santa for presents!",
-   "downloads": 54255,
+   "downloads": 54287,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/315/155/256/256/637414793167776664.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/christmas-wish-in-a-bottle",
    "modrinth": null,
@@ -317,13 +325,13 @@ window.MODS = {
     "1.16.5"
    ],
    "coAuthors": [],
-   "updated": "2026-11-30"
+   "updated": "2026-12-21"
   },
   {
    "slug": "compound-v-gone-viral",
    "title": "Compound V: Gone Viral",
    "description": "Adds the Supe Virus from The Boys to Minecraft",
-   "downloads": 44963,
+   "downloads": 45110,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/1809/538/256/256/639144671328997590.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/compound-v-gone-viral",
    "modrinth": "https://modrinth.com/mod/compound-v-gone-viral",
@@ -342,7 +350,7 @@ window.MODS = {
    "slug": "pogfish",
    "title": "Pogfish",
    "description": "Adds the legendary Pogfish to the game",
-   "downloads": 9492,
+   "downloads": 9507,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/302/545/256/256/637368082902992324.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/pogfish",
    "modrinth": null,
@@ -364,7 +372,7 @@ window.MODS = {
    "slug": "ferroprism",
    "title": "Ferroprism",
    "description": "Replaces Diamond Gear with Ferroprism - a new Alloy",
-   "downloads": 2011,
+   "downloads": 2036,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/1599/258/256/256/639033392673350594_animated.gif",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ferroprism",
    "modrinth": null,
@@ -380,13 +388,13 @@ window.MODS = {
    "coAuthors": [
     "Vouniern"
    ],
-   "updated": "2026-11-23"
+   "updated": "2026-12-21"
   },
   {
    "slug": "hungry-villagers",
    "title": "Hungry Villagers",
    "description": "QoL mod that allows Villagers to eat all foods, which makes breeding them easier",
-   "downloads": 904,
+   "downloads": 923,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/1644/406/256/256/639050523437603458.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hungry-villagers",
    "modrinth": null,
@@ -403,7 +411,7 @@ window.MODS = {
    "slug": "blue-ducks-invisiblock",
    "title": "Blue Duck's Invisiblock",
    "description": "Blocks are invisible until you mine them!",
-   "downloads": 97,
+   "downloads": 103,
    "icon": "https://media.forgecdn.net/avatars/thumbnails/2167/627/256/256/639291809522579473.png",
    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/blue-ducks-invisiblock",
    "modrinth": null,
@@ -414,7 +422,7 @@ window.MODS = {
     "1.20.1"
    ],
    "coAuthors": [],
-   "updated": "2026-12-12"
+   "updated": "2026-12-21"
   }
  ]
 };
